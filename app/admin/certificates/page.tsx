@@ -6,6 +6,7 @@ import { Badge, EmptyState, PageHeader } from "@/components/ui";
 import { ActionForm, ConfirmButton, SubmitButton } from "@/components/forms";
 import { Icon } from "@/components/icons";
 import { formatDate, formatDateTime } from "@/lib/format";
+import { searchQuery, userNameWhere } from "@/lib/search";
 import { certificateNames } from "@/lib/certificates";
 import { deleteCertificate, generateCertificate, uploadCertificate } from "./actions";
 
@@ -24,9 +25,10 @@ export default async function AdminCertificatesPage({ searchParams }: PageProps<
   const sp = await searchParams;
   const tab = tabs.find((t) => t.key === sp.tab)?.key ?? "pending";
   const pending = tab === "pending";
+  const q = searchQuery(sp.q);
   const [items, pendingCount] = await Promise.all([
     db.certificate.findMany({
-      where: { issuedAt: pending ? null : { not: null } },
+      where: { issuedAt: pending ? null : { not: null }, ...(q ? { user: userNameWhere(q) } : {}) },
       orderBy: pending ? { createdAt: "asc" } : { issuedAt: "desc" },
       take: 200,
       include: {
@@ -55,9 +57,15 @@ export default async function AdminCertificatesPage({ searchParams }: PageProps<
           </Link>
         ))}
       </div>
+      <form className="mb-4 flex flex-wrap gap-2">
+        <input type="hidden" name="tab" value={tab} />
+        <input name="q" defaultValue={q} placeholder="Поиск по ФИО или e-mail" className="input max-w-xs flex-1" />
+        <button className="btn-secondary">Найти</button>
+        {q && <Link href={`/admin/certificates?tab=${tab}`} className="btn-ghost">Сбросить</Link>}
+      </form>
       {items.length === 0 ? (
         <EmptyState
-          title="Здесь пусто"
+          title={q ? "Никого не найдено" : "Здесь пусто"}
           text={pending ? "Когда студент завершит курс с сертификатом, он появится здесь." : undefined}
         />
       ) : (

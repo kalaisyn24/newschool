@@ -8,6 +8,7 @@ import { ActionForm, Field, NameFields, SubmitButton } from "@/components/forms"
 import { formatDate, formatDateTime } from "@/lib/format";
 import { createUser } from "./actions";
 import { roleMeta } from "@/lib/roles";
+import { searchQuery, userNameWhere } from "@/lib/search";
 
 export const metadata: Metadata = { title: "Пользователи" };
 
@@ -16,14 +17,14 @@ const PAGE = 25;
 export default async function UsersPage({ searchParams }: PageProps<"/admin/users">) {
   await requireRole("ADMIN");
   const sp = await searchParams;
-  const q = typeof sp.q === "string" ? sp.q.trim() : "";
+  const q = searchQuery(sp.q);
   const role = typeof sp.role === "string" ? sp.role : "";
   const status = typeof sp.status === "string" ? sp.status : "";
   const page = Math.max(1, Number(sp.page) || 1);
   const showNew = sp.new === "1";
 
   const where: Prisma.UserWhereInput = {};
-  if (q) where.OR = [{ name: { contains: q } }, { email: { contains: q } }, { phone: { contains: q } }, { id: q }];
+  if (q) where.OR = [userNameWhere(q), { email: { contains: q } }, { phone: { contains: q } }, { id: q }];
   if (role === "STUDENT" || role === "ADMIN" || role === "SUPPORT") where.role = role;
   if (status === "blocked") where.blocked = true;
   if (status === "active") where.blocked = false;
@@ -77,7 +78,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
       )}
 
       <form className="mb-4 flex flex-wrap gap-2">
-        <input name="q" defaultValue={q} placeholder="Имя, e-mail, телефон или ID" className="input max-w-xs flex-1" />
+        <input name="q" defaultValue={q} placeholder="ФИО, e-mail, телефон или ID" className="input max-w-xs flex-1" />
         <select name="role" defaultValue={role} className="input w-auto">
           <option value="">Все роли</option>
           <option value="STUDENT">Студенты</option>

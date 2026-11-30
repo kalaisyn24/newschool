@@ -10,14 +10,17 @@ import { ModulePicker } from "@/components/admin/module-picker";
 import { moduleAccessLabel } from "@/lib/module-access";
 import { completeCourseAndIssueCertificate, revokeAccess, restoreAccess } from "../../../users/actions";
 import { grantByEmail } from "../../actions";
+import { searchQuery, userNameWhere } from "@/lib/search";
 
-export default async function CourseStudentsPage({ params }: PageProps<"/admin/courses/[id]/students">) {
+export default async function CourseStudentsPage({ params, searchParams }: PageProps<"/admin/courses/[id]/students">) {
   await requireRole("ADMIN");
   const { id } = await params;
+  const q = searchQuery((await searchParams).q);
   const course = await db.course.findUnique({
     where: { id },
     include: {
       enrollments: {
+        where: q ? { user: userNameWhere(q) } : undefined,
         include: { user: { select: { id: true, name: true, email: true } }, modules: { select: { moduleId: true } } },
         orderBy: { createdAt: "desc" },
       },
@@ -50,8 +53,13 @@ export default async function CourseStudentsPage({ params }: PageProps<"/admin/c
           <SubmitButton>Применить</SubmitButton>
         </ActionForm>
       </div>
+      <form className="mb-4 flex flex-wrap gap-2">
+        <input name="q" defaultValue={q} placeholder="Поиск по ФИО или e-mail" className="input max-w-xs flex-1" />
+        <button className="btn-secondary">Найти</button>
+        {q && <Link href={`/admin/courses/${id}/students`} className="btn-ghost">Сбросить</Link>}
+      </form>
       {course.enrollments.length === 0 ? (
-        <EmptyState title="На курсе пока нет студентов" />
+        <EmptyState title={q ? "Никого не найдено" : "На курсе пока нет студентов"} />
       ) : (
         <Table>
           <thead>
