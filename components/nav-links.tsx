@@ -108,7 +108,15 @@ export function MobileNav({ items, header, footer }: { items: NavItem[]; header:
             <div className="-mx-1 flex-1 overflow-y-auto px-1">
               <NavLinks items={items} onNavigate={() => setOpen(false)} />
             </div>
-            {footer && <div className="mt-3 border-t border-slate-100 pt-3">{footer}</div>}
+            {footer && (
+              // close the sheet when a link in the profile box (e.g. the name → settings) is followed
+              <div
+                className="mt-3 border-t border-slate-100 pt-3"
+                onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
+              >
+                {footer}
+              </div>
+            )}
           </div>
         </div>
       )}

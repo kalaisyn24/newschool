@@ -41,7 +41,7 @@ export default async function SupportInbox({ searchParams }: PageProps<"/support
       orderBy: [{ unreadByStaff: "desc" }, { lastMessageAt: "desc" }],
       take: 100,
       include: {
-        student: { select: { name: true, email: true } },
+        student: { select: { name: true, email: true, avatarUrl: true } },
         agent: { select: { name: true } },
         messages: { orderBy: { createdAt: "desc" }, take: 1, select: { body: true } },
       },
@@ -83,7 +83,7 @@ export default async function SupportInbox({ searchParams }: PageProps<"/support
         <div className="card divide-y divide-slate-100">
           {items.map((c) => (
             <Link key={c.id} href={`/support/${c.id}`} className="flex items-start gap-3 p-4 transition hover:bg-slate-50">
-              <Avatar name={c.student.name} />
+              <Avatar name={c.student.name} src={c.student.avatarUrl} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className={`truncate text-slate-900 ${c.unreadByStaff ? "font-semibold" : "font-medium"}`}>

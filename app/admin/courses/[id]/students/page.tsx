@@ -21,7 +21,7 @@ export default async function CourseStudentsPage({ params, searchParams }: PageP
     include: {
       enrollments: {
         where: q ? { user: userNameWhere(q) } : undefined,
-        include: { user: { select: { id: true, name: true, email: true } }, modules: { select: { moduleId: true } } },
+        include: { user: { select: { id: true, name: true, email: true, avatarUrl: true } }, modules: { select: { moduleId: true } } },
         orderBy: { createdAt: "desc" },
       },
       modules: { orderBy: { position: "asc" }, select: { id: true, title: true } },
@@ -82,7 +82,7 @@ export default async function CourseStudentsPage({ params, searchParams }: PageP
                 <tr key={e.id}>
                   <td>
                     <Link href={`/admin/users/${e.user.id}/courses/${id}`} className="flex items-center gap-3">
-                      <Avatar name={e.user.name} size={30} />
+                      <Avatar name={e.user.name} src={e.user.avatarUrl} size={30} />
                       <span>
                         <span className="block font-medium text-slate-900 hover:text-brand-700">{e.user.name}</span>
                         <span className="block text-xs text-slate-500">{e.user.email}</span>

@@ -12,7 +12,7 @@ export default async function StudentConversationPage({ params }: PageProps<"/le
   const conv = await db.conversation.findUnique({
     where: { id },
     include: {
-      messages: { orderBy: { createdAt: "asc" }, include: { sender: { select: { name: true, role: true } } } },
+      messages: { orderBy: { createdAt: "asc" }, include: { sender: { select: { name: true, role: true, avatarUrl: true } } } },
     },
   });
   if (!conv || conv.studentId !== user.id) notFound();
@@ -44,6 +44,7 @@ export default async function StudentConversationPage({ params }: PageProps<"/le
           createdAt: m.createdAt.toISOString(),
           senderId: m.senderId,
           senderName: m.sender.name,
+          senderAvatar: m.sender.avatarUrl,
           staff: m.sender.role !== "STUDENT",
         }))}
       />

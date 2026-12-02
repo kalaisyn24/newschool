@@ -10,6 +10,7 @@ export type CurrentUser = {
   email: string;
   role: Role;
   emailVerified: boolean;
+  avatarUrl: string | null;
 };
 
 /** Data Access Layer: the only place that turns the cookie into a user. */
@@ -23,6 +24,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     email: u.email,
     role: u.role,
     emailVerified: Boolean(u.emailVerified),
+    avatarUrl: u.avatarUrl,
   };
 });
 

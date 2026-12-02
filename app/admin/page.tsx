@@ -28,7 +28,7 @@ export default async function AdminHome() {
       db.assignmentSubmission.count({ where: { status: "SUBMITTED" } }),
       db.certificate.count({ where: { issuedAt: null } }),
       db.profilerCard.count({ where: { issuedAt: null } }),
-      db.user.findMany({ orderBy: { createdAt: "desc" }, take: 6, select: { id: true, name: true, email: true, createdAt: true } }),
+      db.user.findMany({ orderBy: { createdAt: "desc" }, take: 6, select: { id: true, name: true, email: true, avatarUrl: true, createdAt: true } }),
       db.activityLog.findMany({
         where: { action: { not: "login" } },
         orderBy: { createdAt: "desc" },
@@ -73,7 +73,7 @@ export default async function AdminHome() {
           <div className="card divide-y divide-slate-100">
             {recentUsers.map((u) => (
               <Link key={u.id} href={`/admin/users/${u.id}`} className="flex items-center gap-3 p-3.5 hover:bg-slate-50">
-                <Avatar name={u.name} size={32} />
+                <Avatar name={u.name} src={u.avatarUrl} size={32} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-slate-900">{u.name}</p>
                   <p className="truncate text-xs text-slate-500">{u.email}</p>

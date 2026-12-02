@@ -15,6 +15,7 @@ export type ChatMessage = {
   createdAt: string;
   senderId: string;
   senderName: string;
+  senderAvatar: string | null;
   staff: boolean;
 };
 
@@ -77,6 +78,7 @@ export async function sendMessage(conversationId: string, body: string): Promise
       createdAt: msg.createdAt.toISOString(),
       senderId: user.id,
       senderName: user.name,
+      senderAvatar: user.avatarUrl,
       staff,
     },
   };

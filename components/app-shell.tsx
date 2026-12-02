@@ -59,13 +59,18 @@ async function UserBox() {
   if (!user) return null;
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-3 px-1">
-        <Avatar name={user.name} />
+      <Link
+        href="/learn/settings"
+        title="Настройки профиля"
+        className="group flex items-center gap-3 rounded-xl px-1 py-1 transition-colors hover:bg-white hover:shadow-soft"
+      >
+        <Avatar name={user.name} src={user.avatarUrl} />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-900">{user.name}</p>
+          <p className="truncate text-sm font-semibold text-slate-900 group-hover:text-brand-800">{user.name}</p>
           <p className="truncate text-xs text-slate-500">{roleLabel[user.role]}</p>
         </div>
-      </div>
+        <Icon name="settings" className="size-4 shrink-0 text-slate-400 group-hover:text-slate-600" />
+      </Link>
       <div className="flex flex-wrap gap-1">
         {user.role === "ADMIN" && (
           <>

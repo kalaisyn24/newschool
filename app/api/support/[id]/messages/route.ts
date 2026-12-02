@@ -17,7 +17,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/support/[id]
     where: { conversationId: id, ...(after && !Number.isNaN(after.getTime()) ? { createdAt: { gt: after } } : {}) },
     orderBy: { createdAt: "asc" },
     take: 200,
-    include: { sender: { select: { name: true, role: true } } },
+    include: { sender: { select: { name: true, role: true, avatarUrl: true } } },
   });
 
   // mark as read for the viewer side
@@ -33,6 +33,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/support/[id]
         createdAt: m.createdAt.toISOString(),
         senderId: m.senderId,
         senderName: m.sender.name,
+        senderAvatar: m.sender.avatarUrl,
         staff: m.sender.role !== "STUDENT",
       })),
     },

@@ -48,7 +48,9 @@ model User {
   passwordHash  String
   name          String    @db.VarChar(120)
   phone         String?   @db.VarChar(40)
-  role          Role      @default(STUDENT)
+  /// "/media/avatars/…/<token>.webp" — a square WebP made by lib/avatar.ts
+  avatarUrl     String?   @db.VarChar(255)
+  role         Role      @default(STUDENT)
   emailVerified DateTime?
   blocked       Boolean   @default(false)
   lastSeenAt    DateTime?

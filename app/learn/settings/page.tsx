@@ -7,7 +7,8 @@ import { ActionForm, Field, NameFields, SubmitButton } from "@/components/forms"
 import { splitName } from "@/lib/validation";
 import { formatDateTime } from "@/lib/format";
 import { logout } from "@/app/(auth)/actions";
-import { changePassword, requestEmailChange, terminateOtherSessions, updateProfile } from "./actions";
+import { AvatarUploader } from "@/components/avatar-uploader";
+import { changePassword, removeAvatar, requestEmailChange, terminateOtherSessions, updateProfile, uploadAvatar } from "./actions";
 
 export const metadata: Metadata = { title: "Настройки профиля" };
 
@@ -32,6 +33,9 @@ export default async function SettingsPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card p-6">
           <h2 className="mb-4 font-semibold text-slate-900">Личные данные</h2>
+          <div className="mb-5 border-b border-slate-100 pb-5">
+            <AvatarUploader name={user.name} src={user.avatarUrl} upload={uploadAvatar} remove={removeAvatar} />
+          </div>
           <ActionForm action={updateProfile} className="space-y-4">
             <NameFields {...splitName(user.name)} lastNameRequired={false} />
             <Field label="Телефон" hint="Необязательно">

@@ -21,6 +21,7 @@ import { recomputeCourse, requestCertificate } from "@/lib/learning";
 import { issueGeneratedCertificate } from "@/lib/certificates";
 import { applyModuleSelection, readModuleSelection } from "@/lib/module-access";
 import { requestProfilerCard } from "@/lib/profiler-cards";
+import { deleteAvatar } from "@/lib/avatar";
 
 const roleSchema = z.enum(["STUDENT", "ADMIN", "SUPPORT"]);
 
@@ -91,7 +92,8 @@ export async function setBlocked(userId: string, blocked: boolean) {
 export async function deleteUser(userId: string) {
   const admin = await requireRole("ADMIN");
   if (userId === admin.id) return;
-  await db.user.delete({ where: { id: userId } });
+  const removed = await db.user.delete({ where: { id: userId } });
+  await deleteAvatar(removed.avatarUrl);
   redirect("/admin/users");
 }
 

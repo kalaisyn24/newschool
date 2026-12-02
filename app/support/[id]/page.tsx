@@ -20,6 +20,7 @@ export default async function StaffConversationPage({ params }: PageProps<"/supp
           id: true,
           name: true,
           email: true,
+          avatarUrl: true,
           phone: true,
           blocked: true,
           emailVerified: true,
@@ -28,7 +29,7 @@ export default async function StaffConversationPage({ params }: PageProps<"/supp
           enrollments: { select: { status: true, completedAt: true, course: { select: { title: true } } } },
         },
       },
-      messages: { orderBy: { createdAt: "asc" }, include: { sender: { select: { name: true, role: true } } } },
+      messages: { orderBy: { createdAt: "asc" }, include: { sender: { select: { name: true, role: true, avatarUrl: true } } } },
     },
   });
   if (!conv) notFound();
@@ -69,12 +70,13 @@ export default async function StaffConversationPage({ params }: PageProps<"/supp
             createdAt: m.createdAt.toISOString(),
             senderId: m.senderId,
             senderName: m.sender.name,
+            senderAvatar: m.sender.avatarUrl,
             staff: m.sender.role !== "STUDENT",
           }))}
         />
         <aside className="card h-fit p-5">
           <div className="flex items-center gap-3">
-            <Avatar name={s.name} size={44} />
+            <Avatar name={s.name} src={s.avatarUrl} size={44} />
             <div className="min-w-0">
               <p className="truncate font-semibold text-slate-900">{s.name}</p>
               <p className="truncate text-xs text-slate-500">{s.email}</p>

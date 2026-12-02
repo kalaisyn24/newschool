@@ -114,7 +114,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
               <tr key={u.id}>
                 <td>
                   <Link href={`/admin/users/${u.id}`} className="flex items-center gap-3">
-                    <Avatar name={u.name} size={32} />
+                    <Avatar name={u.name} src={u.avatarUrl} size={32} />
                     <span className="min-w-0">
                       <span className="block truncate font-medium text-slate-900 hover:text-brand-700">{u.name}</span>
                       <span className="block truncate text-xs text-slate-500">{u.email}</span>

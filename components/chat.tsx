@@ -99,7 +99,7 @@ export function Chat({
           const mine = m.senderId === meId;
           return (
             <div key={m.id} className={cx("flex items-end gap-2.5", mine && "flex-row-reverse")}>
-              <Avatar name={m.senderName} size={30} />
+              <Avatar name={m.senderName} src={m.senderAvatar} size={30} />
               <div className={cx("max-w-[80%] sm:max-w-[70%]", mine && "text-right")}>
                 <p className="mb-1 text-[11px] text-slate-500">
                   {m.senderName}

@@ -98,7 +98,23 @@ export function EmptyState({ title, text, action }: { title: string; text?: Reac
   );
 }
 
-export function Avatar({ name, size = 36 }: { name: string; size?: number }) {
+/** User picture; falls back to initials when there is no uploaded avatar. */
+export function Avatar({ name, src, size = 36 }: { name: string; src?: string | null; size?: number }) {
+  if (src) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt=""
+        width={size}
+        height={size}
+        loading="lazy"
+        decoding="async"
+        className="inline-block shrink-0 rounded-full bg-slate-100 object-cover shadow-soft ring-2 ring-white"
+        style={{ width: size, height: size }}
+      />
+    );
+  }
   return (
     <span
       className="inline-grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-100 to-sky-100 font-semibold text-brand-800 shadow-soft ring-2 ring-white"

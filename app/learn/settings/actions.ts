@@ -11,6 +11,7 @@ import { emailSchema, firstNameSchema, joinName, optionalLastNameSchema, passwor
 import { fromZod, str, type ActionState } from "@/lib/action-state";
 import { logActivity } from "@/lib/activity";
 import { rateLimit } from "@/lib/rate-limit";
+import { deleteAvatar, saveAvatar } from "@/lib/avatar";
 
 export async function updateProfile(_: ActionState, fd: FormData): Promise<ActionState> {
   const user = await requireUser();
@@ -65,4 +66,32 @@ export async function terminateOtherSessions() {
   const sid = await currentSessionId();
   await db.session.deleteMany({ where: { userId: user.id, NOT: { id: sid ?? "" } } });
   refresh();
+}
+
+export async function uploadAvatar(_: ActionState, fd: FormData): Promise<ActionState> {
+  const user = await requireUser();
+  const file = fd.get("avatar");
+  if (!(file instanceof File) || file.size === 0) return { fieldErrors: { avatar: "Выберите изображение" } };
+  if (!rateLimit(`avatar:${user.id}`, 20, 60 * 60e3).ok) return { error: "Слишком много загрузок. Попробуйте позже." };
+  let url: string;
+  try {
+    url = await saveAvatar(file);
+  } catch (e) {
+    return { fieldErrors: { avatar: e instanceof Error ? e.message : "Не удалось загрузить файл" } };
+  }
+  const prev = await db.user.findUniqueOrThrow({ where: { id: user.id }, select: { avatarUrl: true } });
+  await db.user.update({ where: { id: user.id }, data: { avatarUrl: url } });
+  await deleteAvatar(prev.avatarUrl);
+  refresh();
+  return { ok: true, message: "Аватар обновлён" };
+}
+
+export async function removeAvatar(): Promise<ActionState> {
+  const user = await requireUser();
+  const prev = await db.user.findUniqueOrThrow({ where: { id: user.id }, select: { avatarUrl: true } });
+  if (!prev.avatarUrl) return { ok: true };
+  await db.user.update({ where: { id: user.id }, data: { avatarUrl: null } });
+  await deleteAvatar(prev.avatarUrl);
+  refresh();
+  return { ok: true, message: "Аватар удалён" };
 }

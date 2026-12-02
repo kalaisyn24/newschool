@@ -2,12 +2,14 @@ import type { NextRequest } from "next/server";
 import { connection } from "next/server";
 import { readUpload } from "@/lib/storage";
 
-/** Public media (course covers). Only the "covers/" folder is exposed. */
+/** Public media (course covers, user avatars). Only these folders are exposed. */
+const PUBLIC_FOLDERS = ["covers/", "avatars/"];
+
 export async function GET(_req: NextRequest, ctx: RouteContext<"/media/[...key]">) {
   await connection();
   const { key } = await ctx.params;
   const path = key.join("/");
-  if (!path.startsWith("covers/")) return new Response("Not found", { status: 404 });
+  if (!PUBLIC_FOLDERS.some((f) => path.startsWith(f))) return new Response("Not found", { status: 404 });
   try {
     const file = await readUpload(path);
     return new Response(new Uint8Array(file.data), {

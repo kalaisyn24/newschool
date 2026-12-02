@@ -62,7 +62,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
         back={{ href: "/admin/users", label: "Пользователи" }}
         title={
           <span className="flex items-center gap-3">
-            <Avatar name={user.name} size={44} />
+            <Avatar name={user.name} src={user.avatarUrl} size={44} />
             <span>
               {user.name}
               <span className="block text-sm font-normal text-slate-500">{user.email}</span>

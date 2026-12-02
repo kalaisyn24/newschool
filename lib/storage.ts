@@ -52,7 +52,7 @@ export async function saveUpload(file: File, folder: "covers" | "materials" | "c
 }
 
 /** Saves generated content (e.g. a certificate PDF) under a new random key. */
-export async function saveBuffer(data: Uint8Array, folder: "certificates", ext: string) {
+export async function saveBuffer(data: Uint8Array, folder: "certificates" | "avatars", ext: string) {
   const key = `${folder}/${new Date().toISOString().slice(0, 7)}/${randomToken(12)}.${ext}`;
   const full = resolveKey(key);
   await mkdir(path.dirname(full), { recursive: true });
