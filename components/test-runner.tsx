@@ -164,12 +164,30 @@ export function TestRunner({
       {questions.map((q, i) => {
         const rev = result?.review?.[q.id];
         return (
-          <fieldset key={q.id} className="rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <fieldset
+            key={q.id}
+            className={cx(
+              "rounded-2xl border p-4 sm:p-5",
+              rev ? (rev.right ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40") : "border-slate-200",
+            )}
+          >
             <legend className="sr-only">Вопрос {i + 1}</legend>
-            <p className="font-medium text-slate-900">
-              <span className="mr-2 text-slate-400">{i + 1}.</span>
-              {q.text}
-            </p>
+            <div className="flex items-start gap-2">
+              <p className="flex-1 font-medium text-slate-900">
+                <span className="mr-2 text-slate-400">{i + 1}.</span>
+                {q.text}
+              </p>
+              {rev && (
+                <span
+                  className={cx(
+                    "shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ring-1",
+                    rev.right ? "bg-emerald-100 text-emerald-800 ring-emerald-300" : "bg-rose-100 text-rose-800 ring-rose-300",
+                  )}
+                >
+                  {rev.right ? "✓ Верно" : "✗ Ошибка"}
+                </span>
+              )}
+            </div>
             <p className="mt-0.5 text-xs text-slate-500">{q.multiple ? "Выберите все правильные ответы" : "Выберите один ответ"}</p>
             <div className="mt-3 space-y-2">
               {q.options.map((o) => {
@@ -182,10 +200,10 @@ export function TestRunner({
                       "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm transition",
                       rev
                         ? isCorrect
-                          ? "border-2 border-brand-600 bg-brand-100"
+                          ? "border-2 border-emerald-500 bg-emerald-100 text-emerald-950"
                           : checked
-                            ? "border-2 border-rose-300 bg-rose-50"
-                            : "border-slate-200"
+                            ? "border-2 border-rose-500 bg-rose-100 text-rose-950"
+                            : "border-slate-200 bg-white opacity-70"
                         : checked
                           ? "border-brand-400 bg-brand-50"
                           : "border-slate-200 hover:bg-slate-50",
@@ -197,10 +215,17 @@ export function TestRunner({
                       checked={checked}
                       onChange={() => toggle(q, o.id)}
                       disabled={Boolean(result)}
-                      className="size-4 accent-brand-600"
+                      className={cx("size-4", rev ? (isCorrect ? "accent-emerald-600" : "accent-rose-600") : "accent-brand-600")}
                     />
                     <span className="flex-1">{o.text}</span>
-                    {rev && isCorrect && <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs text-brand-800 ring-1 ring-brand-300">верно</span>}
+                    {rev && isCorrect && (
+                      <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-medium text-white">
+                        {checked ? "✓ ваш ответ — верно" : "✓ правильный ответ"}
+                      </span>
+                    )}
+                    {rev && !isCorrect && checked && (
+                      <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-medium text-white">✗ ваш ответ — неверно</span>
+                    )}
                   </label>
                 );
               })}
