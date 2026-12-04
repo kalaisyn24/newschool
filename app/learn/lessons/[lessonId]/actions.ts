@@ -16,7 +16,10 @@ export type TestResult = {
   attemptsLeft?: number | null;
   /** ISO date when a retake becomes available (after a failed cycle). */
   lockedUntil?: string | null;
-  /** questionId → { correct ids, was the answer right } (only when showAnswers is on and the test was passed) */
+  /**
+   * questionId → { correct ids, was the answer right } (only when showAnswers is on).
+   * After a failed attempt correctIds holds only the options the student picked correctly.
+   */
   review?: Record<string, { correctIds: string[]; right: boolean }>;
   lessonCompleted?: boolean;
 };
@@ -54,7 +57,7 @@ export async function submitTest(lessonId: string, answers: Record<string, strin
   }
 
   let correct = 0;
-  const review: NonNullable<TestResult["review"]> = {};
+  const review: Record<string, { correctIds: string[]; right: boolean; chosenCorrectIds: string[] }> = {};
   const clean: Record<string, string[]> = {};
   for (const q of test.questions) {
     const valid = new Set(q.options.map((o) => o.id));
@@ -64,7 +67,8 @@ export async function submitTest(lessonId: string, answers: Record<string, strin
     const correctIds = q.options.filter((o) => o.isCorrect).map((o) => o.id);
     const right = chosen.length === correctIds.length && correctIds.every((id) => chosen.includes(id));
     if (right) correct++;
-    review[q.id] = { correctIds, right };
+    // full set of correct ids is sent only after a pass; after a fail only the student's own correct picks are marked
+    review[q.id] = { correctIds, right, chosenCorrectIds: chosen.filter((id) => correctIds.includes(id)) };
   }
   const total = test.questions.length;
   const score = Math.round((correct / total) * 100);
@@ -104,8 +108,13 @@ export async function submitTest(lessonId: string, answers: Record<string, strin
     passingScore: test.passingScore,
     attemptsLeft: isAdmin ? null : after.attemptsLeft,
     lockedUntil: isAdmin ? null : after.lockedUntil,
-    // correct answers are revealed only after a passed attempt, so a failed one can't be retaken from them
-    review: test.showAnswers && passed ? review : undefined,
+    // after a pass all correct answers are revealed; after a fail only which of the student's picks were right/wrong,
+    // so missed correct options stay hidden and a retake can't simply copy them
+    review: !test.showAnswers
+      ? undefined
+      : Object.fromEntries(
+          Object.entries(review).map(([id, r]) => [id, { right: r.right, correctIds: passed ? r.correctIds : r.chosenCorrectIds }]),
+        ),
     lessonCompleted,
   };
 }

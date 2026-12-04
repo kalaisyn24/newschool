@@ -141,6 +141,12 @@ export function TestRunner({
             Результат: <b>{result.score}%</b> ({result.correct} из {result.total}). Проходной балл — {result.passingScore}%.
           </p>
           {result.passed && result.lessonCompleted && <p className="mt-1 text-sm text-emerald-700">Урок завершён — следующий урок открыт.</p>}
+          {!result.passed && result.review && (
+            <p className="mt-1 text-sm text-slate-700">
+              Ниже <span className="font-medium text-emerald-700">зелёным</span> отмечены ваши верные ответы,{" "}
+              <span className="font-medium text-rose-700">красным</span> — ошибки. Правильные варианты откроются после сдачи теста.
+            </p>
+          )}
           {!result.passed &&
             (locked ? (
               <div className="mt-3">
