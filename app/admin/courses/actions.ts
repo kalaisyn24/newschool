@@ -8,6 +8,7 @@ import { requireRole } from "@/lib/auth";
 import { bool, int, str, type ActionState } from "@/lib/action-state";
 import { deleteUpload, IMAGE_TYPES, keyFromMediaUrl, mediaUrl, saveUpload } from "@/lib/storage";
 import { applyModuleSelection, readModuleSelection } from "@/lib/module-access";
+import { telegramAlert } from "@/lib/telegram";
 
 const courseSchema = z.object({
   title: z.string().trim().min(3, "Название — минимум 3 символа").max(200),
@@ -205,6 +206,7 @@ export async function grantByEmail(courseId: string, _: ActionState, fd: FormDat
   const missing = emails.filter((e) => !users.some((u) => u.email === e));
   let opened = 0;
   let changed = 0;
+  const openedFor: string[] = [];
   for (const u of users) {
     const existing = await db.enrollment.findUnique({
       where: { userId_courseId: { userId: u.id, courseId } },
@@ -224,11 +226,25 @@ export async function grantByEmail(courseId: string, _: ActionState, fd: FormDat
       await db.activityLog.create({ data: { userId: u.id, action: "modules_changed", details: label } });
     } else {
       opened++;
+      openedFor.push(`${u.name} (${u.email})`);
       await db.notification.create({
         data: { userId: u.id, title: `Вам открыт доступ к курсу «${course.title}»`, link: `/learn/courses/${courseId}` },
       });
       await db.activityLog.create({ data: { userId: u.id, action: "access_granted", details: label } });
     }
+  }
+  if (openedFor.length) {
+    const shown = openedFor.slice(0, 15);
+    await telegramAlert(
+      `✅ Выдан доступ к курсу (${openedFor.length})`,
+      [
+        `Курс: ${course.title}`,
+        ...shown,
+        openedFor.length > shown.length ? `…и ещё ${openedFor.length - shown.length}` : null,
+        `Выдал: ${admin.name}`,
+      ],
+      `/admin/courses/${courseId}/students`,
+    );
   }
   refresh();
   const summary = `Доступ открыт: ${opened}` + (changed ? `, модули изменены у записанных ранее: ${changed}` : "");

@@ -8,6 +8,7 @@ import { requireRole, requireUser } from "@/lib/auth";
 import { notify } from "@/lib/activity";
 import { str, type ActionState } from "@/lib/action-state";
 import { rateLimit } from "@/lib/rate-limit";
+import { telegramAlert, preview } from "@/lib/telegram";
 
 export type ChatMessage = {
   id: string;
@@ -44,6 +45,11 @@ export async function createConversation(_: ActionState, fd: FormData): Promise<
       messages: { create: { senderId: user.id, body: parsed.data.body } },
     },
   });
+  await telegramAlert(
+    "💬 Новое обращение в техподдержку",
+    [`От: ${user.name} (${user.email})`, `Тема: ${parsed.data.subject}`, preview(parsed.data.body)],
+    `/support/${conv.id}`,
+  );
   redirect(`/learn/support/${conv.id}`);
 }
 
@@ -58,6 +64,14 @@ export async function sendMessage(conversationId: string, body: string): Promise
   const { conv, staff } = found;
 
   const msg = await db.message.create({ data: { conversationId, senderId: user.id, body: text } });
+  // Alert only for the first unread student message, so a chatty dialogue doesn't flood the channel
+  if (!staff && !conv.unreadByStaff) {
+    await telegramAlert(
+      "💬 Новое сообщение в техподдержке",
+      [`От: ${user.name} (${user.email})`, `Тема: ${conv.subject}`, preview(text)],
+      `/support/${conv.id}`,
+    );
+  }
   await db.conversation.update({
     where: { id: conversationId },
     data: {

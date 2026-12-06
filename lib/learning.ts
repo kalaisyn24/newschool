@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { notify, notifyAdmins, logActivity } from "@/lib/activity";
+import { telegramAlert } from "@/lib/telegram";
 import { randomToken } from "@/lib/crypto";
 import { issueGeneratedCertificate } from "@/lib/certificates";
 import { requestProfilerCard } from "@/lib/profiler-cards";
@@ -232,6 +233,12 @@ export async function recomputeCourse(userId: string, courseId: string) {
   if (!state || state.partial || state.total === 0 || state.completedCount < state.total) return;
   await db.enrollment.update({ where: { id: enrollment.id }, data: { completedAt: new Date() } });
   await logActivity(userId, "course_completed", state.course.title, `/learn/courses/${courseId}`);
+  const graduate = await db.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
+  await telegramAlert(
+    "🎓 Курс завершён",
+    [`Ученик: ${graduate?.name ?? "—"} (${graduate?.email ?? "—"})`, `Курс: ${state.course.title}`],
+    `/admin/users/${userId}`,
+  );
   try {
     await requestProfilerCard(userId, courseId);
   } catch (e) {

@@ -8,6 +8,7 @@ import { logActivity } from "@/lib/activity";
 import { getLessonAccess, recomputeLesson } from "@/lib/learning";
 import { str, type ActionState } from "@/lib/action-state";
 import { saveUpload } from "@/lib/storage";
+import { telegramAlert } from "@/lib/telegram";
 import { ASSIGNMENT_FILE_EXT, ASSIGNMENT_FILE_MAX, ASSIGNMENT_FILE_TOO_BIG } from "@/lib/assignment-file";
 
 /** Self-enrollment for courses with open access. */
@@ -35,6 +36,7 @@ export async function requestAccess(courseId: string) {
   const subject = `Запрос доступа к курсу «${course.title}»`;
   let conv = await db.conversation.findFirst({ where: { studentId: user.id, subject, status: "OPEN" } });
   if (!conv) {
+    await telegramAlert("🔑 Запрос доступа к курсу", [`Ученик: ${user.name} (${user.email})`, `Курс: ${course.title}`]);
     conv = await db.conversation.create({
       data: {
         subject,
@@ -84,6 +86,11 @@ export async function submitAssignment(_: ActionState, fd: FormData): Promise<Ac
     },
   });
   await logActivity(user.id, "assignment_submitted", lesson.title, `/learn/lessons/${lessonId}`);
+  await telegramAlert(
+    "📝 Новое задание на проверку",
+    [`Ученик: ${user.name} (${user.email})`, `Урок: ${lesson.title}`],
+    "/admin/assignments",
+  );
   await recomputeLesson(user.id, lessonId);
   refresh();
   return { ok: true, message: "Решение отправлено на проверку" };

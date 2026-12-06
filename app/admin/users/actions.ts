@@ -17,6 +17,7 @@ import {
 import { bool, fromZod, str, type ActionState } from "@/lib/action-state";
 import { sendPasswordResetEmail } from "@/lib/tokens";
 import { logActivity, notify } from "@/lib/activity";
+import { telegramAlert } from "@/lib/telegram";
 import { recomputeCourse, requestCertificate } from "@/lib/learning";
 import { issueGeneratedCertificate } from "@/lib/certificates";
 import { applyModuleSelection, readModuleSelection } from "@/lib/module-access";
@@ -134,6 +135,12 @@ export async function grantAccess(userId: string, _: ActionState, fd: FormData):
   await applyModuleSelection(enrollment.id, sel, false);
   await logActivity(userId, "access_granted", course.title, `/learn/courses/${courseId}`);
   await notify(userId, `Вам открыт доступ к курсу «${course.title}»`, undefined, `/learn/courses/${courseId}`);
+  const student = await db.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
+  await telegramAlert(
+    "✅ Выдан доступ к курсу",
+    [`Ученик: ${student?.name ?? "—"} (${student?.email ?? "—"})`, `Курс: ${course.title}`, `Выдал: ${admin.name}`],
+    `/admin/users/${userId}`,
+  );
   refresh();
   return {
     ok: true,
