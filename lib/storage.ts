@@ -29,6 +29,10 @@ const MIME: Record<string, string> = {
   webp: "image/webp",
   gif: "image/gif",
   mp3: "audio/mpeg",
+  mp4: "video/mp4",
+  m4v: "video/mp4",
+  mov: "video/mp4",
+  webm: "video/webm",
 };
 
 export function mimeFor(key: string) {
@@ -52,7 +56,7 @@ export async function saveUpload(file: File, folder: "covers" | "materials" | "c
 }
 
 /** Saves generated content (e.g. a certificate PDF) under a new random key. */
-export async function saveBuffer(data: Uint8Array, folder: "certificates" | "avatars", ext: string) {
+export async function saveBuffer(data: Uint8Array, folder: "certificates" | "avatars" | "site", ext: string) {
   const key = `${folder}/${new Date().toISOString().slice(0, 7)}/${randomToken(12)}.${ext}`;
   const full = resolveKey(key);
   await mkdir(path.dirname(full), { recursive: true });

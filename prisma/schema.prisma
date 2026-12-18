@@ -400,3 +400,12 @@ model Message {
 
   @@index([conversationId, createdAt])
 }
+
+/// Content of the public landing page, editable in /admin/site. One row per section (key = "hero", "faq", …);
+/// `data` holds the section with every text translated ({ ru, kk, en }). Missing rows fall back to code defaults.
+model SiteContent {
+  key         String   @id @db.VarChar(64)
+  data        Json
+  updatedAt   DateTime @updatedAt
+  updatedById String?  @db.VarChar(40)
+}

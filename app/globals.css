@@ -92,6 +92,32 @@
   --color-indigo-500: #3a6ef2;
   --color-indigo-600: #2456e0;
   --color-black: #0f1a2e;
+
+  /* Public landing (home page) — teal profiling palette */
+  --color-px-ink: #161c1e;
+  --color-px-deep: #30575c;
+  --color-px-teal: #145260;
+  --color-px-mint: #a2d3de;
+  --color-px-mist: #cbdbdd;
+  --color-px-muted: #737a83;
+  --color-px-body: #555d5d;
+  --color-px-bg: #f0f3f3;
+  --color-px-line: #cad3d3;
+  --font-display: var(--font-oswald), "Oswald", Impact, sans-serif;
+  --font-inter: var(--font-inter-ui), "Inter", system-ui, sans-serif;
+  --font-tight: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-manrope: var(--font-manrope-ui), "Manrope", system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Caveat", "Segoe Script", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -335,3 +361,66 @@ h6 {
     display: none;
   }
 }
+
+/* Hero: pills slowly orbit the emblem (60s per turn); the inner span counter-rotates to keep text upright */
+@keyframes px-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes px-orbit-back {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.px-orbit {
+  animation: px-orbit 60s linear infinite;
+}
+.px-orbit-back {
+  animation: px-orbit-back 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-orbit,
+  .px-orbit-back {
+    animation: none;
+  }
+}
+
+/* Scroll reveal: elements with data-reveal fade/slide in once (see components/home/scroll-reveal.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
