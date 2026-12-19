@@ -136,7 +136,7 @@ export function VideoPlayer({
         if (data.videoCompleted) setDone(true);
         if (data.justCompleted || data.justWatched) router.refresh();
       } catch {
-        /* offline — will retry on the next tick */
+        /* offline - will retry on the next tick */
       }
     };
 

@@ -22,7 +22,7 @@ export function mergeSection<K extends SectionKey>(key: K, stored: unknown): Sit
   return merge(siteDefaults[key], stored) as SiteDoc[K];
 }
 
-/** The whole landing content (all languages). Cached until an admin saves — see updateTag in the site actions. */
+/** The whole landing content (all languages). Cached until an admin saves - see updateTag in the site actions. */
 export async function getSiteDoc(): Promise<SiteDoc> {
   "use cache";
   cacheTag(SITE_TAG);

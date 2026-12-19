@@ -19,7 +19,7 @@ function RetakeDate({ iso }: { iso: string }) {
 function LockedNotice({ until }: { until: string }) {
   return (
     <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-      <p className="font-medium">Обе попытки использованы — тест временно недоступен.</p>
+      <p className="font-medium">Обе попытки использованы - тест временно недоступен.</p>
       <p className="mt-1">
         Повторите материал урока: пересмотрите видео и конспект. Пересдать тест можно будет <RetakeDate iso={until} />, у вас снова
         будет {ATTEMPTS_PER_CYCLE} попытки.
@@ -43,7 +43,7 @@ export function TestRunner({
   lessonId: string;
   questions: Q[];
   passingScore: number;
-  /** null — no limit (admin preview). */
+  /** null - no limit (admin preview). */
   attemptsLeft: number | null;
   lockedUntil: string | null;
   alreadyPassed: boolean;
@@ -91,7 +91,7 @@ export function TestRunner({
 
   if (!started && !result) {
     if (alreadyPassed && !retakeAllowed) {
-      return <p className="text-sm text-slate-600">Тест сдан — можно переходить к следующему уроку.</p>;
+      return <p className="text-sm text-slate-600">Тест сдан - можно переходить к следующему уроку.</p>;
     }
     if (locked) return <LockedNotice until={locked} />;
     return (
@@ -104,7 +104,7 @@ export function TestRunner({
             <p className="font-medium">
               {left < ATTEMPTS_PER_CYCLE
                 ? "Внимание: это последняя попытка."
-                : `Внимание: у вас ${ATTEMPTS_PER_CYCLE} попытки — право на одну ошибку.`}
+                : `Внимание: у вас ${ATTEMPTS_PER_CYCLE} попытки - право на одну ошибку.`}
             </p>
             <p className="mt-1">
               Если тест не будет сдан, он станет недоступен на {RETAKE_PAUSE_DAYS} дня. За это время повторите урок, после паузы у вас
@@ -138,13 +138,13 @@ export function TestRunner({
             {result.passed ? "Тест пройден! 🎉" : "Тест не пройден"}
           </p>
           <p className="mt-1 text-sm text-slate-700">
-            Результат: <b>{result.score}%</b> ({result.correct} из {result.total}). Проходной балл — {result.passingScore}%.
+            Результат: <b>{result.score}%</b> ({result.correct} из {result.total}). Проходной балл - {result.passingScore}%.
           </p>
-          {result.passed && result.lessonCompleted && <p className="mt-1 text-sm text-emerald-700">Урок завершён — следующий урок открыт.</p>}
+          {result.passed && result.lessonCompleted && <p className="mt-1 text-sm text-emerald-700">Урок завершён - следующий урок открыт.</p>}
           {!result.passed && result.review && (
             <p className="mt-1 text-sm text-slate-700">
               Ниже <span className="font-medium text-emerald-700">зелёным</span> отмечены ваши верные ответы,{" "}
-              <span className="font-medium text-rose-700">красным</span> — ошибки. Правильные варианты откроются после сдачи теста.
+              <span className="font-medium text-rose-700">красным</span> - ошибки. Правильные варианты откроются после сдачи теста.
             </p>
           )}
           {!result.passed &&
@@ -226,11 +226,11 @@ export function TestRunner({
                     <span className="flex-1">{o.text}</span>
                     {rev && isCorrect && (
                       <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-medium text-white">
-                        {checked ? "✓ ваш ответ — верно" : "✓ правильный ответ"}
+                        {checked ? "✓ ваш ответ - верно" : "✓ правильный ответ"}
                       </span>
                     )}
                     {rev && !isCorrect && checked && (
-                      <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-medium text-white">✗ ваш ответ — неверно</span>
+                      <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-medium text-white">✗ ваш ответ - неверно</span>
                     )}
                   </label>
                 );

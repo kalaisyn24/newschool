@@ -19,7 +19,7 @@ export default async function AdminSitePage() {
     <>
       <PageHeader
         title="Сайт"
-        subtitle="Тексты, ссылки, фото и видео главной страницы. Каждое поле — сразу на трёх языках."
+        subtitle="Тексты, ссылки, фото и видео главной страницы. Каждое поле - сразу на трёх языках."
         actions={
           <div className="flex flex-wrap gap-2">
             {locales.map((l) => (
@@ -37,7 +37,7 @@ export default async function AdminSitePage() {
       >
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-slate-900">Ссылки на соцсети, телефон и адрес</p>
-          <p className="mt-0.5 text-sm text-slate-600">Telegram, Instagram, YouTube, WhatsApp, e-mail — вставьте ссылки, значки в подвале станут кликабельными.</p>
+          <p className="mt-0.5 text-sm text-slate-600">Telegram, Instagram, YouTube, WhatsApp, e-mail - вставьте ссылки, значки в подвале станут кликабельными.</p>
         </div>
         <span aria-hidden className="text-slate-400">→</span>
       </Link>

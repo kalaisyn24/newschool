@@ -35,7 +35,7 @@ export async function requestConsultation(_: LeadState, fd: FormData): Promise<L
   if (!rateLimit(`lead:${ip}`, 5, 60 * 60e3).ok) return { errors: { limit: true } };
 
   const lang = str(fd, "lang");
-  const langName = isLocale(lang) ? localeMeta[lang].name : "—";
+  const langName = isLocale(lang) ? localeMeta[lang].name : "-";
   console.info(`[lead] ${parsed.data.name} ${parsed.data.phone} (${langName})`);
   await telegramAlert("📞 Заявка на консультацию", [
     `Имя: ${parsed.data.name}`,

@@ -137,7 +137,7 @@ export function Chat({
               }
             }}
             rows={2}
-            placeholder="Напишите сообщение… (Enter — отправить, Shift+Enter — новая строка)"
+            placeholder="Напишите сообщение… (Enter - отправить, Shift+Enter - новая строка)"
             className="input min-h-[48px] resize-none"
           />
           <button className="btn-primary h-12 shrink-0" onClick={submit} disabled={pending || !text.trim()}>

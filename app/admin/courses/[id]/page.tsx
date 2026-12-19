@@ -43,7 +43,7 @@ export default async function EditCoursePage({ params }: PageProps<"/admin/cours
       <PageHeader
         back={{ href: "/admin/courses", label: "Курсы" }}
         title={course.title}
-        subtitle={course.published ? <Badge tone="green">Опубликован</Badge> : <Badge tone="amber">Черновик — не виден студентам</Badge>}
+        subtitle={course.published ? <Badge tone="green">Опубликован</Badge> : <Badge tone="amber">Черновик - не виден студентам</Badge>}
         actions={
           <>
             <Link href={`/learn/courses/${course.id}`} className="btn-secondary" target="_blank">Предпросмотр</Link>

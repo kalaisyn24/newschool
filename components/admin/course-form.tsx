@@ -40,14 +40,14 @@ export function CourseForm({
           <Field label="Подробное описание" hint="Поддерживается простая разметка: ## заголовок, - список, **жирный**, [ссылка](https://…)">
             <textarea name="description" defaultValue={course?.description} rows={8} className="input" />
           </Field>
-          <Field label="Цели и результаты обучения" hint="Каждый пункт — с новой строки">
+          <Field label="Цели и результаты обучения" hint="Каждый пункт - с новой строки">
             <textarea name="objectives" defaultValue={course?.objectives} rows={5} className="input" placeholder={"Научитесь…\nСможете…"} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Преподаватель">
               <input name="teacherName" defaultValue={course?.teacherName ?? ""} className="input" placeholder="Имя и фамилия" />
             </Field>
-            <Field label="Порядок в каталоге" hint="Меньше — выше">
+            <Field label="Порядок в каталоге" hint="Меньше - выше">
               <input name="position" type="number" defaultValue={course?.position ?? 0} className="input" />
             </Field>
           </div>

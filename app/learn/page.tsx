@@ -86,7 +86,7 @@ export default async function LearnHome() {
               </span>
             </Link>
           ) : (
-            <EmptyState title="Вы ещё не начали ни одного урока" text="Откройте курс и начните первый урок — прогресс сохранится автоматически." />
+            <EmptyState title="Вы ещё не начали ни одного урока" text="Откройте курс и начните первый урок - прогресс сохранится автоматически." />
           )}
         </section>
 
@@ -131,7 +131,7 @@ export default async function LearnHome() {
         ) : (
           <EmptyState
             title="Нет активных курсов"
-            text="Посмотрите каталог — возможно, там есть то, что вам интересно."
+            text="Посмотрите каталог - возможно, там есть то, что вам интересно."
             action={<Link href="/learn/catalog" className="btn-primary">Открыть каталог</Link>}
           />
         )}

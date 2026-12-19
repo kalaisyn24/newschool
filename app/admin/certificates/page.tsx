@@ -90,7 +90,7 @@ export default async function AdminCertificatesPage({ searchParams }: PageProps<
                   <form action={deleteCertificate.bind(null, c.id)}>
                     <ConfirmButton
                       className="btn-ghost btn-sm text-rose-600"
-                      message={`Удалить сертификат № ${c.number} (${c.user.name} — «${c.course.title}»)? Студент больше не сможет его открыть.`}
+                      message={`Удалить сертификат № ${c.number} (${c.user.name} - «${c.course.title}»)? Студент больше не сможет его открыть.`}
                     >
                       Удалить
                     </ConfirmButton>
@@ -118,7 +118,7 @@ export default async function AdminCertificatesPage({ searchParams }: PageProps<
                     <label className="min-w-52 flex-1">
                       <span className="label">Имя на английской странице</span>
                       <input name="nameLat" defaultValue={c.nameLat ?? ""} placeholder={n.lat} maxLength={160} className="input" />
-                      <span className="hint block">Пусто — транслитерация русского имени</span>
+                      <span className="hint block">Пусто - транслитерация русского имени</span>
                     </label>
                     <SubmitButton className={c.fileKey ? "btn-secondary" : "btn-primary"} pendingText="Генерируем…">
                       {c.fileKey ? "Перевыпустить" : "Сгенерировать и выдать"}

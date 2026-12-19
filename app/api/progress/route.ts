@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
   const ranges = mergeRanges([...(((existing?.watchedRanges as [number, number][] | null) ?? [])), ...incoming]).slice(0, 1000);
   const percent = duration > 0 ? Math.min(100, Math.round((coveredSeconds(ranges, duration) / duration) * 100)) : 0;
   let position = Math.max(0, Math.floor(Number(body.position) || 0));
-  if (duration > 0 && position >= duration - 5) position = 0; // finished — restart from the beginning next time
+  if (duration > 0 && position >= duration - 5) position = 0; // finished - restart from the beginning next time
   const videoCompleted = Boolean(existing?.videoCompleted) || (duration > 0 && percent >= lesson.requiredWatchPct);
 
   await db.lessonProgress.upsert({

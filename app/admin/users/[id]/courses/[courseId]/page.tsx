@@ -63,7 +63,7 @@ export default async function UserCourseProgressPage({ params }: PageProps<"/adm
                   <tr key={l.id}>
                     <td className="font-medium text-slate-800">{l.title}</td>
                     <td><LessonStatusBadge status={l.status} /></td>
-                    <td className="text-slate-600">{l.videoUrl ? `${p?.videoPercent ?? 0}%` : "—"}</td>
+                    <td className="text-slate-600">{l.videoUrl ? `${p?.videoPercent ?? 0}%` : "-"}</td>
                     <td className="text-slate-600">
                       {l.test && l.test._count.questions > 0 ? (
                         at.length ? (
@@ -82,7 +82,7 @@ export default async function UserCourseProgressPage({ params }: PageProps<"/adm
                           "не начат"
                         )
                       ) : (
-                        "—"
+                        "-"
                       )}
                     </td>
                     <td className="text-slate-500">{formatDateTime(p?.lastViewedAt)}</td>

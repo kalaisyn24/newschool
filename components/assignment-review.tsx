@@ -14,7 +14,7 @@ const tabs = [
 
 /**
  * Practical assignments review screen, shared by the admin and support areas.
- * `adminLinks` — link students and lessons to admin pages (support staff have no access there).
+ * `adminLinks` - link students and lessons to admin pages (support staff have no access there).
  */
 export async function AssignmentReview({
   basePath,

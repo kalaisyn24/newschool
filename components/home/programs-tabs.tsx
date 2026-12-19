@@ -47,7 +47,7 @@ function ProgramBody({ p, labels }: { p: Program; labels: Labels }) {
 
 /**
  * Programs. Desktop (≥ lg): panel on the left, list of tabs on the right.
- * Mobile: accordion — the first program is open, each item toggles on its own (others stay open).
+ * Mobile: accordion - the first program is open, each item toggles on its own (others stay open).
  */
 export function ProgramsTabs({ programs }: { programs: Programs }) {
   const { items, ...labels } = programs;

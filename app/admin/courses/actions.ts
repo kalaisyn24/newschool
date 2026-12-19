@@ -11,8 +11,8 @@ import { applyModuleSelection, readModuleSelection } from "@/lib/module-access";
 import { telegramAlert } from "@/lib/telegram";
 
 const courseSchema = z.object({
-  title: z.string().trim().min(3, "Название — минимум 3 символа").max(200),
-  shortDescription: z.string().trim().min(5, "Добавьте краткое описание").max(500, "Краткое описание — до 500 символов"),
+  title: z.string().trim().min(3, "Название - минимум 3 символа").max(200),
+  shortDescription: z.string().trim().min(5, "Добавьте краткое описание").max(500, "Краткое описание - до 500 символов"),
   description: z.string().trim().max(50000),
   objectives: z.string().trim().max(10000),
   teacherName: z.string().trim().max(160),

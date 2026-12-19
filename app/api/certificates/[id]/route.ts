@@ -16,7 +16,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/certificates
   if (cert.userId !== user.id && user.role !== "ADMIN") return new Response("Forbidden", { status: 403 });
   try {
     const file = await readUpload(cert.fileKey);
-    const filename = encodeURIComponent(`Сертификат ${cert.number} — ${cert.course.title}.pdf`.replace(/[\/:*?"<>|]/g, " "));
+    const filename = encodeURIComponent(`Сертификат ${cert.number} - ${cert.course.title}.pdf`.replace(/[\/:*?"<>|]/g, " "));
     const download = req.nextUrl.searchParams.has("download");
     return new Response(new Uint8Array(file.data), {
       headers: {

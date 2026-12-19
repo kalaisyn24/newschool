@@ -28,7 +28,7 @@ export async function enroll(courseId: string) {
   redirect(`/learn/courses/${courseId}`);
 }
 
-/** Request access to a closed course — opens a support conversation. */
+/** Request access to a closed course - opens a support conversation. */
 export async function requestAccess(courseId: string) {
   const user = await requireLearner();
   const course = await db.course.findUnique({ where: { id: courseId }, select: { title: true, published: true } });

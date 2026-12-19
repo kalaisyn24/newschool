@@ -7,7 +7,7 @@ import { str, type ActionState } from "@/lib/action-state";
 import { notify } from "@/lib/activity";
 import { recomputeLesson } from "@/lib/learning";
 
-/** Review of a practical assignment — available to administrators and support staff. */
+/** Review of a practical assignment - available to administrators and support staff. */
 export async function reviewSubmission(id: string, _: ActionState, fd: FormData): Promise<ActionState> {
   await requireRole("ADMIN", "SUPPORT");
   const decision = str(fd, "decision");

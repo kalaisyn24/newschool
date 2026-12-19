@@ -90,7 +90,7 @@ export default async function AdminHome() {
             {recentActivity.map((a) => (
               <div key={a.id} className="p-3.5 text-sm">
                 <Link href={`/admin/users/${a.user.id}`} className="font-medium text-slate-900 hover:text-brand-700">{a.user.name}</Link>
-                <span className="text-slate-600"> — {activityLabel(a.action).toLowerCase()}</span>
+                <span className="text-slate-600"> - {activityLabel(a.action).toLowerCase()}</span>
                 {a.details && <span className="text-slate-500">: {a.details}</span>}
                 <p className="text-xs text-slate-400">{formatDateTime(a.createdAt)}</p>
               </div>

@@ -13,7 +13,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/profiler-car
   if (card.userId !== user.id && user.role !== "ADMIN") return new Response("Forbidden", { status: 403 });
   try {
     const file = await readUpload(card.fileKey);
-    const filename = encodeURIComponent(`Удостоверение профайлера — ${card.user.name}.pdf`.replace(/[\/:*?"<>|]/g, " "));
+    const filename = encodeURIComponent(`Удостоверение профайлера - ${card.user.name}.pdf`.replace(/[\/:*?"<>|]/g, " "));
     const download = req.nextUrl.searchParams.has("download");
     return new Response(new Uint8Array(file.data), {
       headers: {

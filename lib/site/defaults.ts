@@ -70,8 +70,8 @@ export const siteDefaults = {
   header: {
     nav: [
       { label: t("О школе", "Мектеп туралы", "About"), href: "#about" },
-      { label: t("Программы", "Бағдарламалар", "Programs"), href: "#programs" },
       { label: t("Основатель", "Негізін қалаушы", "Founder"), href: "#founder" },
+      { label: t("Программы", "Бағдарламалар", "Programs"), href: "#programs" },
       { label: t("Преподаватели", "Оқытушылар", "Teachers"), href: "#teachers" },
       { label: t("Практика", "Практика", "Practice"), href: "#streams" },
       { label: t("Отзывы", "Пікірлер", "Reviews"), href: "#reviews" },
@@ -153,7 +153,7 @@ export const siteDefaults = {
         button: noLink,
       },
       {
-        title: t("Telegram «Феномен лжи»", "«Феномен лжи» Telegram арнасы", "“Феномен лжи” on Telegram"),
+        title: t("Telegram «Феномен лжи»", "«Феномен лжи» Telegram арнасы", "“The Phenomenon of Lying” on Telegram"),
         text: t("Открытый канал с полезными разборами и практикой наблюдения.", "Пайдалы талдаулар мен бақылау практикасы бар ашық арна.", "An open channel with useful breakdowns and observation practice."),
         // TODO: вставить ссылку на канал «Феномен лжи» вместо "#"
         button: { label: t("Подписаться", "Жазылу", "Subscribe"), href: "#" },
@@ -187,9 +187,9 @@ export const siteDefaults = {
       "PrideX профайлингті жүйелі зерттеуге, бақылағыштықты, аналитикалық ойлауды және мінез-құлық ақпаратымен жұмыс істеудің практикалық дағдыларын дамытуға арналған.",
       "PrideX was created for the systematic study of profiling and for developing observation, analytical thinking and the practical skills of working with behavioural information.",
     ),
-    button: t("Об основателе", "Негізін қалаушы туралы", "About the founder"),
-    buttonHref: "#teachers",
-    photo: "/home/img/founder.webp",
+    button: t("Instagram основателя", "Негізін қалаушының Instagram-ы", "Founder's Instagram"),
+    buttonHref: "https://www.instagram.com/alina_zhagulova/",
+    photo: "/home/img/founder-2.webp",
     photoAlt: t(
       "Алина Жагулова, основатель школы профайлинга PrideX",
       "Алина Жагулова, PrideX профайлинг мектебінің негізін қалаушы",
@@ -647,7 +647,7 @@ export const siteDefaults = {
       ),
       t("Удостоверение профайлера", "Профайлер куәлігі", "Profiler ID"),
     ],
-    cardTitle: t("Сертификат PrideX", "PrideX сертификаты", "PrideX certificate"),
+    image: "/home/img/certificate.webp",
     partnersTitle: t("Партнеры", "Серіктестер", "Partners"),
     partnerAlt: t("Логотип партнёра", "Серіктес логотипі", "Partner logo"),
     partners: [
@@ -795,15 +795,15 @@ export const siteDefaults = {
         links: [
           { label: t("О школе", "Мектеп туралы", "About"), href: "#top" },
           { label: t("Основатель", "Негізін қалаушы", "Founder"), href: "#founder" },
-          { label: t("Практика", "Практика", "Practice"), href: "#streams" },
-          { label: t("Контакты", "Байланыс", "Contacts"), href: "#contacts" },
+          { label: t("Программы", "Бағдарламалар", "Programs"), href: "#programs" },
+          { label: t("Преподаватели", "Оқытушылар", "Teachers"), href: "#teachers" },
         ],
       },
       {
         links: [
-          { label: t("Программы", "Бағдарламалар", "Programs"), href: "#programs" },
-          { label: t("Преподаватели", "Оқытушылар", "Teachers"), href: "#teachers" },
+          { label: t("Практика", "Практика", "Practice"), href: "#streams" },
           { label: t("Отзывы", "Пікірлер", "Reviews"), href: "#reviews" },
+          { label: t("Контакты", "Байланыс", "Contacts"), href: "#contacts" },
         ],
       },
     ],

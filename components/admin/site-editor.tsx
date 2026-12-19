@@ -25,7 +25,7 @@ function setAt(root: Json, path: Path, value: Json): Json {
   return obj;
 }
 
-/** An empty copy of `x` (texts cleared, lists emptied) — the starting point of a new list item. */
+/** An empty copy of `x` (texts cleared, lists emptied) - the starting point of a new list item. */
 function blank(x: Json, section: string, path: Path): Json {
   if (isL(x)) return { ru: "", kk: "", en: "" };
   if (typeof x === "boolean") return true;

@@ -141,7 +141,7 @@ export function courseStatusFor(
 
 /**
  * Resolves a lesson for a student: checks enrollment and lock state.
- * `preview` — the user is an admin: any lesson opens (locked, unpublished, without enrollment).
+ * `preview` - the user is an admin: any lesson opens (locked, unpublished, without enrollment).
  */
 export async function getLessonAccess(userId: string, lessonId: string, opts: { preview?: boolean } = {}) {
   const lesson = await db.lesson.findUnique({
@@ -236,7 +236,7 @@ export async function recomputeCourse(userId: string, courseId: string) {
   const graduate = await db.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
   await telegramAlert(
     "🎓 Курс завершён",
-    [`Ученик: ${graduate?.name ?? "—"} (${graduate?.email ?? "—"})`, `Курс: ${state.course.title}`],
+    [`Ученик: ${graduate?.name ?? "-"} (${graduate?.email ?? "-"})`, `Курс: ${state.course.title}`],
     `/admin/users/${userId}`,
   );
   try {
@@ -276,13 +276,13 @@ export async function recomputeCourse(userId: string, courseId: string) {
   await notify(
     userId,
     `Курс «${state.course.title}» пройден!`,
-    "Поздравляем! Сертификат готовится администратором — мы сообщим, как только он будет загружен.",
+    "Поздравляем! Сертификат готовится администратором - мы сообщим, как только он будет загружен.",
     `/learn/certificates`,
   );
   if (created) {
     const student = await db.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
     await notifyAdmins(
-      `Нужен сертификат: ${student?.name ?? "студент"} — «${state.course.title}»`,
+      `Нужен сертификат: ${student?.name ?? "студент"} - «${state.course.title}»`,
       `Студент ${student?.name ?? ""} (${student?.email ?? ""}) завершил курс. Загрузите PDF-сертификат.`,
       `/admin/certificates`,
     );

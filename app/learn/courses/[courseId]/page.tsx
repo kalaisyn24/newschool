@@ -102,7 +102,7 @@ export default async function CoursePage({ params }: PageProps<"/learn/courses/[
 
       {enrollment && !hasAccess && (
         <Alert tone="red">
-          Доступ к курсу закрыт{enrollment.expiresAt && enrollment.expiresAt < new Date() ? " (срок доступа истёк)" : ""}. Ваш прогресс сохранён — обратитесь в поддержку, чтобы восстановить доступ.
+          Доступ к курсу закрыт{enrollment.expiresAt && enrollment.expiresAt < new Date() ? " (срок доступа истёк)" : ""}. Ваш прогресс сохранён - обратитесь в поддержку, чтобы восстановить доступ.
         </Alert>
       )}
 

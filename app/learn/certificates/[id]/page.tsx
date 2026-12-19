@@ -25,7 +25,7 @@ export default async function CertificatePage({ params }: PageProps<"/learn/cert
         {back}
         <EmptyState
           title="Сертификат готовится"
-          text={`Вы завершили курс «${cert.course.title}» ${formatDate(cert.createdAt)}. Администратор загрузит сертификат в ближайшее время — вы получите уведомление.`}
+          text={`Вы завершили курс «${cert.course.title}» ${formatDate(cert.createdAt)}. Администратор загрузит сертификат в ближайшее время - вы получите уведомление.`}
         />
       </div>
     );

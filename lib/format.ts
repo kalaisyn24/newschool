@@ -17,7 +17,7 @@ export function modulesLabel(n: number) {
 }
 
 export function formatDuration(totalSec: number) {
-  if (!totalSec) return "—";
+  if (!totalSec) return "-";
   const h = Math.floor(totalSec / 3600);
   const m = Math.round((totalSec % 3600) / 60);
   if (h && m) return `${h} ч ${m} мин`;
@@ -43,12 +43,12 @@ const dateTimeFmt = new Intl.DateTimeFormat("ru-RU", {
 });
 
 export function formatDate(d: Date | string | null | undefined) {
-  if (!d) return "—";
+  if (!d) return "-";
   return dateFmt.format(new Date(d));
 }
 
 export function formatDateTime(d: Date | string | null | undefined) {
-  if (!d) return "—";
+  if (!d) return "-";
   return dateTimeFmt.format(new Date(d));
 }
 

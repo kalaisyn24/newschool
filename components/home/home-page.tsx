@@ -550,7 +550,7 @@ function CertificateAndPartners({ c }: { c: C["certificate"] }) {
     <section className="py-16 sm:py-20 lg:pt-[92px] lg:pb-[100px]">
       <div className={wrap}>
         <div className="grid items-center gap-12 lg:grid-cols-[357px_minmax(0,1fr)] lg:gap-[148px]">
-          <CertificateArt title={c.cardTitle} />
+          <CertificateArt image={c.image} />
 
           <div data-reveal style={delay(150)}>
             <p className={eyebrow}>
@@ -608,7 +608,7 @@ function CertificateAndPartners({ c }: { c: C["certificate"] }) {
   );
 }
 
-function CertificateArt({ title }: { title: string }) {
+function CertificateArt({ image }: { image: string }) {
   return (
     <div
       aria-hidden
@@ -617,30 +617,15 @@ function CertificateArt({ title }: { title: string }) {
     >
       <span className="absolute inset-0 rounded-full border border-px-deep/15" />
       <span className="absolute inset-[13.5%] rounded-full border border-dashed border-px-deep/20" />
-      <div className="absolute top-[8.7%] left-[6.2%] w-[80%] -rotate-5 rounded-2xl border border-px-line bg-white shadow-[0_32px_80px_-38px_rgba(27,31,34,0.38)] [aspect-ratio:286/322]">
-        <div className="absolute top-[8%] left-[11%] w-[14.4%]">
-          <Image
-            src="/home/emblem.svg"
-            alt=""
-            width={41}
-            height={43}
-            className="h-auto w-full"
-          />
-        </div>
-        <AwardIcon className="absolute top-[10%] right-[10.5%] size-[9.8%] text-px-deep" />
-        <p className="absolute top-[40%] left-[11.5%] font-inter text-[8px] sm:text-[10px] leading-[15px] font-semibold tracking-[0.22em] whitespace-nowrap text-px-deep uppercase">
-          {title}
-        </p>
-        <span className="absolute top-[49.7%] left-[11.5%] h-px w-[76.9%] bg-px-line" />
-        <span className="absolute top-[55%] left-[11.5%] h-2 w-[57.7%] rounded-full bg-px-mist/70" />
-        <span className="absolute top-[60%] left-[11.5%] h-2 w-[38.4%] rounded-full bg-px-mist/50" />
-        <p className="absolute bottom-[10%] left-[11.5%] font-inter text-[9px] leading-[13.5px] tracking-[0.16em] whitespace-nowrap text-px-body uppercase">
-          School of profiling
-        </p>
-        <span className="absolute right-[11%] bottom-[8%] grid size-10 place-items-center rounded-full border border-px-deep/30 font-inter text-[8px] text-px-deep">
-          PX
-        </span>
-      </div>
+      {/* offsets as in the Figma frame: the certificates overhang the circle */}
+      <Image
+        src={image}
+        alt=""
+        width={661}
+        height={528}
+        sizes="(min-width: 640px) 440px, 370px"
+        className="absolute top-[-10.8%] left-[-12.5%] h-auto w-[123.3%] max-w-none"
+      />
     </div>
   );
 }
@@ -672,19 +657,11 @@ function Founder({ c }: { c: C["founder"] }) {
             data-reveal
             className="relative mx-auto aspect-[601/666] w-full max-w-[420px] lg:max-w-[601px]"
           >
-            <div
-              aria-hidden
-              className="absolute inset-[6.5%_0_0_6.2%] rounded-full border border-px-teal/15"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-[16%_14%_6%_14%] rounded-full border border-dashed border-px-teal/25"
-            />
             <Image
               src={c.photo}
               alt={c.photoAlt}
-              width={1333}
-              height={2000}
+              width={1803}
+              height={1998}
               sizes="(min-width: 1024px) 601px, 420px"
               unoptimized
               className="relative h-full w-full object-contain object-bottom"
@@ -711,6 +688,7 @@ function Founder({ c }: { c: C["founder"] }) {
             data-reveal
             style={delay(200)}
             href={c.buttonHref}
+            {...(c.buttonHref.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
             className="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-px-mint px-6 font-inter text-sm leading-5 font-medium text-px-teal transition hover:brightness-95 active:scale-[0.98]"
           >
             {c.button} <ArrowUpRight className="size-4" />

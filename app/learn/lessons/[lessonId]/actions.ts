@@ -43,7 +43,7 @@ export async function submitTest(lessonId: string, answers: Record<string, strin
 
   const progress = await db.lessonProgress.findUnique({ where: { userId_lessonId: { userId: user.id, lessonId } } });
   if (lesson.videoUrl && lesson.requireVideo && !progress?.videoCompleted && user.role !== "ADMIN") {
-    return { error: "Сначала посмотрите видео урока — тест станет доступен после просмотра." };
+    return { error: "Сначала посмотрите видео урока - тест станет доступен после просмотра." };
   }
 
   const isAdmin = user.role === "ADMIN";
@@ -52,7 +52,7 @@ export async function submitTest(lessonId: string, answers: Record<string, strin
   if (!isAdmin) {
     if (before.passed) return { error: "Тест уже сдан." };
     if (before.lockedUntil) {
-      return { error: "Попытки закончились. Повторите урок — пересдать тест можно будет после паузы.", lockedUntil: before.lockedUntil };
+      return { error: "Попытки закончились. Повторите урок - пересдать тест можно будет после паузы.", lockedUntil: before.lockedUntil };
     }
   }
 
@@ -82,7 +82,7 @@ export async function submitTest(lessonId: string, answers: Record<string, strin
     await notify(
       user.id,
       `Тест не сдан: «${lesson.title}»`,
-      `Обе попытки использованы. Повторите материал урока — пересдать тест можно через ${RETAKE_PAUSE_DAYS} дня, у вас снова будет ${ATTEMPTS_PER_CYCLE} попытки.`,
+      `Обе попытки использованы. Повторите материал урока - пересдать тест можно через ${RETAKE_PAUSE_DAYS} дня, у вас снова будет ${ATTEMPTS_PER_CYCLE} попытки.`,
       `/learn/lessons/${lessonId}`,
     );
   }

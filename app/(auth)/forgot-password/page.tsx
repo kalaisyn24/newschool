@@ -10,7 +10,7 @@ export default function ForgotPasswordPage() {
     <>
       <h1 className="text-2xl font-semibold text-slate-900">Восстановление пароля</h1>
       <p className="mt-1 mb-6 text-sm text-slate-500">
-        Укажите e-mail, с которым вы регистрировались, — мы пришлём ссылку для смены пароля.
+        Укажите e-mail, с которым вы регистрировались, - мы пришлём ссылку для смены пароля.
       </p>
       <ActionForm action={forgotPassword} className="space-y-4">
         <Field label="E-mail">

@@ -19,12 +19,12 @@ export default async function StudentSupportPage() {
 
   return (
     <>
-      <PageHeader title="Техподдержка" subtitle="Задайте вопрос — специалисты ответят в этом чате" />
+      <PageHeader title="Техподдержка" subtitle="Задайте вопрос - специалисты ответят в этом чате" />
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <section>
           <h2 className="mb-3 font-semibold text-slate-900">Мои обращения</h2>
           {conversations.length === 0 ? (
-            <div className="card p-6 text-sm text-slate-500">Обращений пока нет. Создайте первое — форма справа.</div>
+            <div className="card p-6 text-sm text-slate-500">Обращений пока нет. Создайте первое - форма справа.</div>
           ) : (
             <div className="card divide-y divide-slate-100">
               {conversations.map((c) => (

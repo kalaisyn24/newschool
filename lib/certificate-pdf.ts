@@ -7,7 +7,7 @@ import { PDFDict, PDFDocument, PDFName, PDFRawStream, PDFRef, type PDFFont } fro
 
 /**
  * Certificate generator: takes the bilingual template exported from Canva
- * (page 1 — Russian, page 2 — English) and replaces the student's name.
+ * (page 1 - Russian, page 2 - English) and replaces the student's name.
  *
  * Each page is a single form XObject. The name is a separate text block in it, found by
  * its unique positioning matrix (`cm`). We remove that block's text (BT…ET) and draw the
@@ -59,7 +59,7 @@ export async function generateCertificatePdf(names: CertificateNames): Promise<U
   replaceName(doc, font, SLOTS.ru, names.ru);
   replaceName(doc, font, SLOTS.lat, names.lat);
 
-  doc.setTitle(`Сертификат — ${names.ru}`);
+  doc.setTitle(`Сертификат - ${names.ru}`);
   doc.setProducer("Online School");
   return doc.save();
 }

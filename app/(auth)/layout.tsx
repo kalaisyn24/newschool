@@ -17,7 +17,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <div className="absolute bottom-10 -left-20 size-80 rounded-full bg-brand-400/35 blur-3xl" />
         <div className="relative flex h-full flex-col justify-end p-14 text-white">
           <p className="text-3xl leading-tight font-semibold">
-            Учитесь в своём темпе —
+            Учитесь в своём темпе -
             <br />
             мы сохраним прогресс за вас.
           </p>

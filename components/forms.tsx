@@ -53,7 +53,7 @@ export function ActionForm({
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (resetOnSuccess && state.ok) ref.current?.reset();
-    // e.g. an assignment was reviewed or a certificate uploaded — update the menu badges
+    // e.g. an assignment was reviewed or a certificate uploaded - update the menu badges
     if (state.ok) requestNavCountersRefresh();
   }, [state, resetOnSuccess]);
   return (

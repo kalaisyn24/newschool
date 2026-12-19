@@ -193,7 +193,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
                   <li key={a.id} className="flex flex-wrap justify-between gap-2 py-2">
                     <span className="text-slate-700">
                       {activityLabel(a.action)}
-                      {a.details && <span className="text-slate-500"> — {a.details}</span>}
+                      {a.details && <span className="text-slate-500"> - {a.details}</span>}
                     </span>
                     <span className="text-xs text-slate-400">{formatDateTime(a.createdAt)}</span>
                   </li>

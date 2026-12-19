@@ -136,10 +136,10 @@ export default async function LessonEditorPage({ params }: PageProps<"/admin/les
             </ul>
           )}
           <ActionForm action={addMaterial.bind(null, lesson.id)} resetOnSuccess className="grid gap-3 sm:grid-cols-2">
-            <Field label="Название" hint="Если пусто — имя файла">
+            <Field label="Название" hint="Если пусто - имя файла">
               <input name="title" className="input" />
             </Field>
-            <Field label="Файл" hint="PDF, документы, таблицы, презентации, изображения, архивы — до 50 МБ">
+            <Field label="Файл" hint="PDF, документы, таблицы, презентации, изображения, архивы - до 50 МБ">
               <input name="file" type="file" className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-700" />
             </Field>
             <Field label="…или внешняя ссылка" className="sm:col-span-2">
@@ -160,7 +160,7 @@ export default async function LessonEditorPage({ params }: PageProps<"/admin/les
             </Field>
             <div className="text-sm text-slate-600">
               <span className="label">Попытки</span>
-              {ATTEMPTS_PER_CYCLE} попытки; после неудачных — пауза {RETAKE_PAUSE_DAYS} дня, затем снова {ATTEMPTS_PER_CYCLE}
+              {ATTEMPTS_PER_CYCLE} попытки; после неудачных - пауза {RETAKE_PAUSE_DAYS} дня, затем снова {ATTEMPTS_PER_CYCLE}
             </div>
             <Toggle name="required" defaultChecked={lesson.test?.required ?? true} label="Обязательный" hint="Нужно сдать для завершения урока" />
             <Toggle name="showAnswers" defaultChecked={lesson.test?.showAnswers ?? true} label="Показывать ответы" hint="Только после успешной сдачи теста" />
@@ -187,7 +187,7 @@ export default async function LessonEditorPage({ params }: PageProps<"/admin/les
                     </form>
                   </EditableQuestion>
                 ))}
-                {lesson.test.questions.length === 0 && <p className="text-sm text-slate-500">В тесте пока нет вопросов — добавьте первый ниже.</p>}
+                {lesson.test.questions.length === 0 && <p className="text-sm text-slate-500">В тесте пока нет вопросов - добавьте первый ниже.</p>}
               </div>
               <div className="mt-5 rounded-2xl border border-dashed border-slate-300 p-4">
                 <p className="mb-3 font-medium text-slate-900">Новый вопрос</p>

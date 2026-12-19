@@ -17,7 +17,7 @@ export default function RegisterPage() {
       </p>
       <ActionForm action={register} className="space-y-4">
         <NameFields />
-        <p className="-mt-2 text-xs text-slate-500">Укажите как в документах — так имя будет написано в сертификате.</p>
+        <p className="-mt-2 text-xs text-slate-500">Укажите как в документах - так имя будет написано в сертификате.</p>
         <Field label="E-mail">
           <input name="email" type="email" autoComplete="email" required className="input" placeholder="you@example.com" />
         </Field>

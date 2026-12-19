@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 
-// Montserrat Regular (400) — text, Montserrat SemiBold (600) — headings and buttons
+// Montserrat Regular (400) - text, Montserrat SemiBold (600) - headings and buttons
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin", "cyrillic"],
@@ -11,7 +11,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: { default: "PrideX — онлайн-школа", template: "%s · PrideX" },
+  title: { default: "PrideX - онлайн-школа", template: "%s · PrideX" },
   description: "Платформа дистанционного обучения: видеокурсы, тесты и отслеживание прогресса.",
 };
 

@@ -32,7 +32,7 @@ export default async function AdminCoursesPage() {
         actions={<Link href="/admin/courses/new" className="btn-primary"><Icon name="plus" className="size-4" /> Создать курс</Link>}
       />
       {courses.length === 0 ? (
-        <EmptyState title="Курсов пока нет" text="Создайте первый курс — добавьте модули, уроки, видео и тесты." action={<Link href="/admin/courses/new" className="btn-primary">Создать курс</Link>} />
+        <EmptyState title="Курсов пока нет" text="Создайте первый курс - добавьте модули, уроки, видео и тесты." action={<Link href="/admin/courses/new" className="btn-primary">Создать курс</Link>} />
       ) : (
         <div className="card divide-y divide-slate-100">
           {courses.map((c) => {

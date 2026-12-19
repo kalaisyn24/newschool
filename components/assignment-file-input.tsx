@@ -33,7 +33,7 @@ export function AssignmentFileInput() {
         </p>
       ) : (
         <span className="hint block">
-          До 2 МБ: PDF, Word, Excel, PowerPoint, изображения, архив. Если файл больше — загрузите его в Google Диск и вставьте ссылку в
+          До 2 МБ: PDF, Word, Excel, PowerPoint, изображения, архив. Если файл больше - загрузите его в Google Диск и вставьте ссылку в
           текст ответа.
         </span>
       )}

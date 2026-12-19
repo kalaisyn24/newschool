@@ -68,7 +68,7 @@ export default async function HistoryPage() {
                         <span className="text-xs text-slate-500">{p.videoPercent}%</span>
                       </div>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-slate-400">-</span>
                     )}
                   </td>
                   <td className="text-sm">
@@ -77,7 +77,7 @@ export default async function HistoryPage() {
                         {best}% · попыток {attempts.length}
                       </span>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-slate-400">-</span>
                     )}
                   </td>
                   <td>{p.completedAt ? <Badge tone="green">Пройден</Badge> : <Badge tone="brand">В процессе</Badge>}</td>
@@ -99,7 +99,7 @@ export default async function HistoryPage() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-slate-900">
                     {activityLabel(e.action)}
-                    {e.details && <span className="font-normal text-slate-600"> — {e.link ? <Link className="link" href={e.link}>{e.details}</Link> : e.details}</span>}
+                    {e.details && <span className="font-normal text-slate-600"> - {e.link ? <Link className="link" href={e.link}>{e.details}</Link> : e.details}</span>}
                   </p>
                   <p className="text-xs text-slate-500">{formatDateTime(e.createdAt)}</p>
                 </div>

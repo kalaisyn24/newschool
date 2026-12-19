@@ -45,7 +45,7 @@ export function AvatarUploader({
     }
     if (file.size > MAX_BYTES) {
       e.target.value = "";
-      return setLocalError(`Файл весит ${(file.size / 1024 / 1024).toFixed(1)} МБ — максимум 5 МБ`);
+      return setLocalError(`Файл весит ${(file.size / 1024 / 1024).toFixed(1)} МБ - максимум 5 МБ`);
     }
     setPreview(URL.createObjectURL(file));
     formRef.current?.requestSubmit();

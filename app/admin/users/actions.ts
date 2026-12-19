@@ -138,7 +138,7 @@ export async function grantAccess(userId: string, _: ActionState, fd: FormData):
   const student = await db.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
   await telegramAlert(
     "✅ Выдан доступ к курсу",
-    [`Ученик: ${student?.name ?? "—"} (${student?.email ?? "—"})`, `Курс: ${course.title}`, `Выдал: ${admin.name}`],
+    [`Ученик: ${student?.name ?? "-"} (${student?.email ?? "-"})`, `Курс: ${course.title}`, `Выдал: ${admin.name}`],
     `/admin/users/${userId}`,
   );
   refresh();

@@ -2,7 +2,7 @@ import type { SectionKey } from "./defaults";
 
 /** Sections of the landing page shown in the admin panel, in page order. */
 export const sectionMeta: Record<SectionKey, { label: string; hint: string; anchor?: string }> = {
-  settings: { label: "Контакты и соцсети", hint: "Телефон, WhatsApp, Telegram, Instagram, YouTube, адрес — в подвале и на кнопках", anchor: "#contacts" },
+  settings: { label: "Контакты и соцсети", hint: "Телефон, WhatsApp, Telegram, Instagram, YouTube, адрес - в подвале и на кнопках", anchor: "#contacts" },
   meta: { label: "Заголовок вкладки и описание (SEO)", hint: "Что видно во вкладке браузера и в поиске Google" },
   header: { label: "Шапка и меню", hint: "Пункты меню, кнопки «Выбрать программу» и «Войти»", anchor: "#top" },
   hero: { label: "Первый экран", hint: "Заголовок, цитата, кнопки и подписи на кольцах", anchor: "#top" },
@@ -46,11 +46,11 @@ export type FieldMeta = {
 export const fieldMeta: Record<string, FieldMeta> = {
   // settings
   "settings.phone": { label: "Телефон", hint: "Показывается в подвале, ссылка набора считается автоматически", placeholder: "+7 777 000 00 00" },
-  "settings.whatsapp": { label: "Ссылка на WhatsApp", hint: "Формат https://wa.me/77782222243 — на неё ведут все кнопки WhatsApp", placeholder: "https://wa.me/7…" },
-  "settings.telegram": { label: "Ссылка на Telegram", hint: "Пусто — значок виден, но не кликабелен", placeholder: "https://t.me/…" },
-  "settings.instagram": { label: "Ссылка на Instagram", hint: "Пусто — значок виден, но не кликабелен", placeholder: "https://instagram.com/…" },
-  "settings.youtube": { label: "Ссылка на YouTube", hint: "Пусто — значок виден, но не кликабелен", placeholder: "https://youtube.com/@…" },
-  "settings.email": { label: "E-mail", hint: "Пусто — почта в подвале не показывается", placeholder: "info@…" },
+  "settings.whatsapp": { label: "Ссылка на WhatsApp", hint: "Формат https://wa.me/77782222243 - на неё ведут все кнопки WhatsApp", placeholder: "https://wa.me/7…" },
+  "settings.telegram": { label: "Ссылка на Telegram", hint: "Пусто - значок виден, но не кликабелен", placeholder: "https://t.me/…" },
+  "settings.instagram": { label: "Ссылка на Instagram", hint: "Пусто - значок виден, но не кликабелен", placeholder: "https://instagram.com/…" },
+  "settings.youtube": { label: "Ссылка на YouTube", hint: "Пусто - значок виден, но не кликабелен", placeholder: "https://youtube.com/@…" },
+  "settings.email": { label: "E-mail", hint: "Пусто - почта в подвале не показывается", placeholder: "info@…" },
   "settings.address": { label: "Адрес" },
   "settings.whatsappAria": { label: "Подпись плавающей кнопки WhatsApp", hint: "Для экранных дикторов, на экране не видна" },
 
@@ -61,7 +61,7 @@ export const fieldMeta: Record<string, FieldMeta> = {
   // header
   "header.nav": { label: "Пункты меню", itemTitle: "label", itemName: "пункт" },
   "header.nav.label": { label: "Название" },
-  "header.nav.href": { label: "Ссылка", hint: "#programs — блок на странице, https://… — другой сайт" },
+  "header.nav.href": { label: "Ссылка", hint: "#programs - блок на странице, https://… - другой сайт" },
   "header.chooseProgram": { label: "Кнопка «Выбрать программу»" },
   "header.login": { label: "Кнопка «Войти»" },
   "header.account": { label: "Кнопка «Личный кабинет» (для вошедших)" },
@@ -77,9 +77,9 @@ export const fieldMeta: Record<string, FieldMeta> = {
   "hero.brandFirst": { label: "Бренд в первой строке", hint: "1 - бренд ставится первой строкой (для казахского); пусто - в конце" },
   "hero.brand": { label: "Название бренда (третья строка)", hint: "Не переводится, выделено цветом" },
   "hero.lead": { label: "Вводный текст", long: true },
-  "hero.authorBold": { label: "Строка под вводным текстом — жирная часть" },
-  "hero.authorText": { label: "Строка под вводным текстом — обычная часть", long: true },
-  "hero.quote": { label: "Цитата", hint: "Показывается рукописным шрифтом в кавычках — кавычки ставить не нужно", long: true },
+  "hero.authorBold": { label: "Строка под вводным текстом - жирная часть" },
+  "hero.authorText": { label: "Строка под вводным текстом - обычная часть", long: true },
+  "hero.quote": { label: "Цитата", hint: "Показывается рукописным шрифтом в кавычках - кавычки ставить не нужно", long: true },
   "hero.consult": { label: "Кнопка «Получить консультацию»", hint: "Ведёт в WhatsApp" },
   "hero.chooseProgram": { label: "Вторая кнопка «Выбрать программу»" },
   "hero.tags": { label: "Подписи на кольцах", fixed: true, itemTitle: "label" },
@@ -98,7 +98,7 @@ export const fieldMeta: Record<string, FieldMeta> = {
   "exclusive.items": { label: "Карточки", fixed: true, itemTitle: "title" },
   "exclusive.items.title": { label: "Название" },
   "exclusive.items.text": { label: "Текст", long: true },
-  "exclusive.items.button": { label: "Кнопка", hint: "Пусто — карточка без кнопки" },
+  "exclusive.items.button": { label: "Кнопка", hint: "Пусто - карточка без кнопки" },
   "exclusive.items.button.label": { label: "Текст кнопки" },
   "exclusive.items.button.href": { label: "Ссылка кнопки" },
 
@@ -107,7 +107,7 @@ export const fieldMeta: Record<string, FieldMeta> = {
   "founder.p1": { label: "Первый абзац", long: true },
   "founder.p2": { label: "Второй абзац", long: true },
   "founder.button": { label: "Текст кнопки" },
-  "founder.buttonHref": { label: "Ссылка кнопки", hint: "#teachers — блок на странице, либо адрес страницы" },
+  "founder.buttonHref": { label: "Ссылка кнопки", hint: "#teachers - блок на странице, либо адрес страницы" },
   "founder.photo": { label: "Фото", image: true },
   "founder.photoAlt": { label: "Описание фото (для поисковиков и экранных дикторов)" },
 
@@ -124,15 +124,15 @@ export const fieldMeta: Record<string, FieldMeta> = {
   "programs.items": { label: "Направления обучения", itemTitle: "title", itemName: "направление" },
   "programs.items.title": { label: "Название" },
   "programs.items.tag": { label: "Метка (короткая подпись)" },
-  "programs.items.panelTitle": { label: "Крупный заголовок карточки", hint: "Пусто — берётся название" },
-  "programs.items.description": { label: "Описание", long: true, hint: "Пусто — описание не показывается" },
+  "programs.items.panelTitle": { label: "Крупный заголовок карточки", hint: "Пусто - берётся название" },
+  "programs.items.description": { label: "Описание", long: true, hint: "Пусто - описание не показывается" },
   "programs.items.facts": { label: "Подробности (результат, формат, язык, преподаватели…)", itemTitle: "label", itemName: "строку" },
   "programs.items.facts.label": { label: "Название строки", hint: "Например: Результат, Формат, Язык" },
   "programs.items.facts.value": { label: "Значение", long: true },
-  "programs.items.primary": { label: "Главная кнопка", hint: "Пусто — стандартная кнопка «О программе»" },
+  "programs.items.primary": { label: "Главная кнопка", hint: "Пусто - стандартная кнопка «О программе»" },
   "programs.items.primary.label": { label: "Текст кнопки" },
   "programs.items.primary.href": { label: "Ссылка кнопки" },
-  "programs.items.secondary": { label: "Вторая кнопка", hint: "Пусто — стандартная ссылка «Ближайшие даты»" },
+  "programs.items.secondary": { label: "Вторая кнопка", hint: "Пусто - стандартная ссылка «Ближайшие даты»" },
   "programs.items.secondary.label": { label: "Текст кнопки" },
   "programs.items.secondary.href": { label: "Ссылка кнопки" },
   "programs.kazakh.eyebrow": { label: "Баннер «Казахский язык»: надпись над заголовком" },
@@ -164,12 +164,12 @@ export const fieldMeta: Record<string, FieldMeta> = {
   "streams.message": {
     label: "Сообщение в WhatsApp по кнопке «Записаться»",
     long: true,
-    hint: "Кнопка сама открывает WhatsApp с этим текстом. {name} заменится названием потока — оставьте его в тексте",
+    hint: "Кнопка сама открывает WhatsApp с этим текстом. {name} заменится названием потока - оставьте его в тексте",
   },
   "streams.items": { label: "Потоки", itemTitle: "title", itemName: "поток" },
   "streams.items.title": { label: "Название" },
-  "streams.items.mode": { label: "Формат", hint: "Онлайн / Офлайн — выделено цветом" },
-  "streams.items.details": { label: "Дата и детали", hint: "Начинается с запятой — прилипнет к формату («Офлайн, Астана: …»)" },
+  "streams.items.mode": { label: "Формат", hint: "Онлайн / Офлайн - выделено цветом" },
+  "streams.items.details": { label: "Дата и детали", hint: "Начинается с запятой - прилипнет к формату («Офлайн, Астана: …»)" },
   "streams.items.status": { label: "Статус набора" },
   "streams.items.seats": { label: "Показывать «Количество мест ограничено»" },
 
@@ -193,10 +193,10 @@ export const fieldMeta: Record<string, FieldMeta> = {
 
   // certificate
   "certificate.eyebrow": { label: "Надпись над заголовком" },
-  "certificate.title": { label: "Заголовок", long: true, hint: "Enter — перенос строки" },
+  "certificate.title": { label: "Заголовок", long: true, hint: "Enter - перенос строки" },
   "certificate.text": { label: "Текст", long: true },
   "certificate.points": { label: "Документы (список с галочками)", itemName: "документ" },
-  "certificate.cardTitle": { label: "Надпись на рисунке сертификата" },
+  "certificate.image": { label: "Изображение сертификата", image: true },
   "certificate.partnersTitle": { label: "Заголовок «Партнеры»" },
   "certificate.partnerAlt": { label: "Описание логотипов (скрытое)" },
   "certificate.partners": { label: "Логотипы партнёров", itemName: "партнёра" },
@@ -206,7 +206,7 @@ export const fieldMeta: Record<string, FieldMeta> = {
   "faq.title": { label: "Заголовок" },
   "faq.items": { label: "Вопросы", itemTitle: "q", itemName: "вопрос" },
   "faq.items.q": { label: "Вопрос" },
-  "faq.items.a": { label: "Ответ", long: true, hint: "Пусто — вопрос показывается строкой без раскрытия" },
+  "faq.items.a": { label: "Ответ", long: true, hint: "Пусто - вопрос показывается строкой без раскрытия" },
 
   // consultation
   "consultation.title": { label: "Заголовок", long: true },
@@ -235,7 +235,7 @@ export const fieldMeta: Record<string, FieldMeta> = {
   "footer.columns.links.href": { label: "Ссылка" },
   "footer.copyright": { label: "Копирайт" },
   "footer.privacy": { label: "«Обработка персональных данных»: текст" },
-  "footer.privacyHref": { label: "«Обработка персональных данных»: ссылка", hint: "Пусто — обычный текст без ссылки" },
+  "footer.privacyHref": { label: "«Обработка персональных данных»: ссылка", hint: "Пусто - обычный текст без ссылки" },
   "footer.terms": { label: "«Условия обучения»: текст" },
-  "footer.termsHref": { label: "«Условия обучения»: ссылка", hint: "Пусто — обычный текст без ссылки" },
+  "footer.termsHref": { label: "«Условия обучения»: ссылка", hint: "Пусто - обычный текст без ссылки" },
 };

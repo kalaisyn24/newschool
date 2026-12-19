@@ -65,5 +65,5 @@ export async function addProfilerCard(userId: string, courseId: string, _: Actio
     update: {},
   });
   refresh();
-  return { ok: true, message: "Добавлено в «Удостоверения профайлера» — загрузите PDF" };
+  return { ok: true, message: "Добавлено в «Удостоверения профайлера» - загрузите PDF" };
 }

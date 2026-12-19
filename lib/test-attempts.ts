@@ -38,6 +38,6 @@ export function testAttemptState(attempts: AttemptLike[], now = new Date()): Tes
   if (lockEnd !== null && +now < lockEnd) {
     return { passed: false, attemptsLeft: 0, lockedUntil: new Date(lockEnd).toISOString(), failsInCycle: fails };
   }
-  if (lockEnd !== null) fails = 0; // the pause is over — a new cycle starts
+  if (lockEnd !== null) fails = 0; // the pause is over - a new cycle starts
   return { passed: false, attemptsLeft: ATTEMPTS_PER_CYCLE - fails, lockedUntil: null, failsInCycle: fails };
 }

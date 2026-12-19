@@ -102,7 +102,7 @@ export default async function CourseStudentsPage({ params, searchParams }: PageP
                     <Badge tone={e.allModules ? "slate" : "amber"}>{moduleAccessLabel(e, course.modules.length)}</Badge>
                   </td>
                   <td className="text-slate-500">{formatDateTime(e.lastAccessAt)}</td>
-                  <td className="text-slate-500">{e.completedAt ? formatDate(e.completedAt) : "—"}</td>
+                  <td className="text-slate-500">{e.completedAt ? formatDate(e.completedAt) : "-"}</td>
                   <td className="text-right">
                     <div className="flex items-center justify-end gap-1">
                       {cert?.fileKey ? (
