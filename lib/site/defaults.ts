@@ -173,10 +173,99 @@ export const siteDefaults = {
 
   founder: {
     title: t(
-      "Алина Жагулова - основатель школы профайлинга PrideX",
-      "Алина Жагулова - PrideX профайлинг мектебінің негізін қалаушы",
-      "Alina Zhagulova - founder of the PrideX School of Profiling",
+      "Основатель международной школы профайлинга PrideX",
+      "PrideX халықаралық профайлинг мектебінің негізін қалаушы",
+      "Founder of the PrideX International School of Profiling",
     ),
+    name: t("Алина Жагулова", "Алина Жагулова", "Alina Zhagulova"),
+    roles: t(
+      "Профайлер-верификатор, поведенческий аналитик, международный коуч, писатель.",
+      "Профайлер-верификатор, мінез-құлық аналитигі, халықаралық коуч, жазушы.",
+      "Profiler-verifier, behavioural analyst, international coach, writer.",
+    ),
+    /** Four highlighted facts; `value` is the big figure (empty → an icon is shown instead). */
+    stats: [
+      { value: "15+", label: t("лет практического опыта", "жылдық практикалық тәжірибе", "years of practical experience") },
+      { value: "", label: t("Основатель международной школы PrideX", "PrideX халықаралық мектебінің негізін қалаушы", "Founder of the PrideX international school") },
+      { value: "", label: t("Автор книг и образовательных методик", "Кітаптар мен білім беру әдістемелерінің авторы", "Author of books and educational methods") },
+      { value: "", label: t("Международная экспертная деятельность", "Халықаралық сараптамалық қызмет", "International expert activity") },
+    ],
+    education: {
+      title: t("Образование", "Білім", "Education"),
+      items: [
+        t("Медицинское образование.", "Медициналық білім.", "Medical education."),
+        t("Государственное и местное управление.", "Мемлекеттік және жергілікті басқару.", "Public and local administration."),
+        t("Магистратура по психологии.", "Психология бойынша магистратура.", "Master's degree in psychology."),
+        t("Международный профессиональный коучинг: Fowler International Academy (USA).", "Халықаралық кәсіби коучинг: Fowler International Academy (USA).", "International professional coaching: Fowler International Academy (USA)."),
+        t("Дополнительное образование в области профайлинга, психодиагностики, психотерапии и психологического консультирования.", "Профайлинг, психодиагностика, психотерапия және психологиялық кеңес беру саласындағы қосымша білім.", "Further education in profiling, psychodiagnostics, psychotherapy and psychological counselling."),
+      ],
+    },
+    qualifications: {
+      title: t("Международные квалификации и сертификация", "Халықаралық біліктілік және сертификаттау", "International qualifications and certification"),
+      items: [
+        t("Международный диплом MBA Practical Psychology & Consulting Practice.", "MBA Practical Psychology & Consulting Practice халықаралық дипломы.", "International MBA diploma in Practical Psychology & Consulting Practice."),
+        t("Международная квалификация Expert X.", "Expert X халықаралық біліктілігі.", "International qualification Expert X."),
+        t("Open European Academy of Economics & Politics (Прага, Чехия).", "Open European Academy of Economics & Politics (Прага, Чехия).", "Open European Academy of Economics & Politics (Prague, Czech Republic)."),
+        t("Международный профессиональный коуч: Fowler International Academy (USA).", "Халықаралық кәсіби коуч: Fowler International Academy (USA).", "International professional coach: Fowler International Academy (USA)."),
+        t("Сертификация системы менеджмента качества ISO 9001:2015.", "ISO 9001:2015 сапа менеджменті жүйесін сертификаттау.", "Certification of the quality management system ISO 9001:2015."),
+        t("Сертификация образовательных программ по профайлингу, поведенческой аналитике, верификации информации и невербальной коммуникации.", "Профайлинг, мінез-құлық аналитикасы, ақпаратты верификациялау және вербалды емес коммуникация бойынша білім беру бағдарламаларын сертификаттау.", "Certification of educational programs in profiling, behavioural analytics, information verification and non-verbal communication."),
+        t("Специализированные образовательные программы для государственных органов, правоохранительных структур и служб безопасности.", "Мемлекеттік органдарға, құқық қорғау құрылымдары мен қауіпсіздік қызметтеріне арналған мамандандырылған білім беру бағдарламалары.", "Specialised educational programs for government bodies, law-enforcement agencies and security services."),
+      ],
+    },
+    experience: {
+      title: t("Профессиональный опыт", "Кәсіби тәжірибе", "Professional experience"),
+      items: [
+        t("Более 15 лет практической деятельности в области профайлинга и поведенческой аналитики.", "Профайлинг және мінез-құлық аналитикасы саласында 15 жылдан астам практикалық қызмет.", "More than 15 years of practical work in profiling and behavioural analytics."),
+        t("Основатель международной школы профайлинга PrideX.", "PrideX халықаралық профайлинг мектебінің негізін қалаушы.", "Founder of the PrideX international school of profiling."),
+        t("Автор образовательных программ и методик по профайлингу и верификации информации.", "Профайлинг және ақпаратты верификациялау бойынша білім беру бағдарламалары мен әдістемелерінің авторы.", "Author of educational programs and methods in profiling and information verification."),
+        t("Подготовка специалистов государственных структур, служб безопасности, руководителей и предпринимателей.", "Мемлекеттік құрылымдардың, қауіпсіздік қызметтерінің мамандарын, басшылар мен кәсіпкерлерді даярлау.", "Training of specialists from government bodies and security services, executives and entrepreneurs."),
+        t("Спикер международных конференций, форумов и образовательных мероприятий.", "Халықаралық конференциялардың, форумдардың және білім беру іс-шараларының спикері.", "Speaker at international conferences, forums and educational events."),
+        t("Проведение корпоративных обучений, индивидуальных консультаций и экспертных разборов.", "Корпоративтік оқыту, жеке кеңестер және сараптамалық талдаулар өткізу.", "Corporate training, individual consultations and expert case reviews."),
+      ],
+    },
+    awards: {
+      title: t("Награды и достижения", "Марапаттар мен жетістіктер", "Awards and achievements"),
+      items: [
+        t("People Awards: TOP профайлер-верификатор.", "People Awards: TOP профайлер-верификатор.", "People Awards: TOP profiler-verifier."),
+        t("Международная экспертная и образовательная деятельность.", "Халықаралық сараптамалық және білім беру қызметі.", "International expert and educational activity."),
+        t("Авторские методики и образовательные материалы.", "Авторлық әдістемелер мен білім беру материалдары.", "Original methods and educational materials."),
+        t("Благодарственные письма и награды от организаций и государственных структур.", "Ұйымдар мен мемлекеттік құрылымдардың алғыс хаттары мен марапаттары.", "Letters of gratitude and awards from organisations and government bodies."),
+      ],
+    },
+    books: {
+      title: t("Автор книг", "Кітаптар авторы", "Author of books"),
+      items: [
+        t("Трилогия «Нимфина»", "«Нимфина» трилогиясы", "The “Nimfina” trilogy"),
+        t("«Милэй: путешественница во времени»", "«Милэй: уақытта саяхаттаушы»", "“Milei: a Time Traveller”"),
+        t("«У лжи много лиц»", "«Өтіріктің жүзі көп»", "“Lies Have Many Faces”"),
+        t("«Невербальные жесты»", "«Вербалды емес ым-ишаралар»", "“Non-verbal Gestures”"),
+        t("«Не смотри. Наблюдай»", "«Қарама. Бақыла»", "“Don't Look. Observe”"),
+        t("Автор специализированных методических пособий по профайлингу.", "Профайлинг бойынша мамандандырылған әдістемелік құралдардың авторы.", "Author of specialised methodological guides on profiling."),
+      ],
+    },
+    skills: {
+      title: t("Профессиональная специализация", "Кәсіби мамандану", "Professional specialisation"),
+      items: [
+        t("Профайлинг", "Профайлинг", "Profiling"),
+        t("Верификация информации", "Ақпаратты верификациялау", "Information verification"),
+        t("Поведенческая аналитика", "Мінез-құлық аналитикасы", "Behavioural analytics"),
+        t("Психотипы и архетипы личности", "Тұлғаның психотиптері мен архетиптері", "Personality psychotypes and archetypes"),
+        t("Метапрограммный профиль", "Метабағдарламалық профиль", "Metaprogram profile"),
+        t("Невербальная коммуникация", "Вербалды емес коммуникация", "Non-verbal communication"),
+        t("Психодиагностика", "Психодиагностика", "Psychodiagnostics"),
+        t("Кадровый профайлинг", "Кадрлық профайлинг", "HR profiling"),
+        t("Анализ мотивов и ценностей человека", "Адамның уәждері мен құндылықтарын талдау", "Analysis of a person's motives and values"),
+        t("Переговоры высокой сложности", "Жоғары күрделіліктегі келіссөздер", "High-complexity negotiations"),
+      ],
+    },
+    mission: {
+      eyebrow: t("Профессиональная миссия", "Кәсіби миссия", "Professional mission"),
+      quote: t(
+        "Обучать людей не просто смотреть, а наблюдать, анализировать и глубже понимать человеческое поведение",
+        "Адамдарды жай қарауды емес, бақылауды, талдауды және адамның мінез-құлқын тереңірек түсінуді үйрету",
+        "To teach people not just to look, but to observe, analyse and understand human behaviour more deeply",
+      ),
+    },
     p1: t(
       "Алина Жагулова - основатель школы профайлинга PrideX и автор образовательной методологии школы.",
       "Алина Жагулова - PrideX профайлинг мектебінің негізін қалаушы және мектептің білім беру әдіснамасының авторы.",
@@ -647,7 +736,7 @@ export const siteDefaults = {
       ),
       t("Удостоверение профайлера", "Профайлер куәлігі", "Profiler ID"),
     ],
-    image: "/home/img/certificate.webp",
+    image: "/home/img/certificate-v2.webp",
     partnersTitle: t("Партнеры", "Серіктестер", "Partners"),
     partnerAlt: t("Логотип партнёра", "Серіктес логотипі", "Partner logo"),
     partners: [

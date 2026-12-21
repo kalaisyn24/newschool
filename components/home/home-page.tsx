@@ -5,8 +5,16 @@ import { homeFonts } from "@/components/home/fonts";
 import {
   ArrowUpRight,
   AwardIcon,
+  BookIcon,
+  BriefcaseIcon,
+  CertificateIcon,
   CheckIcon,
   EyeIcon,
+  GlobeIcon,
+  GraduationIcon,
+  QuoteMark,
+  SparkIcon,
+  TrophyIcon,
   InstagramIcon,
   TelegramIcon,
   TranslateIcon,
@@ -621,10 +629,10 @@ function CertificateArt({ image }: { image: string }) {
       <Image
         src={image}
         alt=""
-        width={661}
-        height={528}
+        width={808}
+        height={602}
         sizes="(min-width: 640px) 440px, 370px"
-        className="absolute top-[-10.8%] left-[-12.5%] h-auto w-[123.3%] max-w-none"
+        className="absolute top-[-7%] left-[-12.5%] h-auto w-[123.3%] max-w-none"
       />
     </div>
   );
@@ -643,57 +651,255 @@ function FaqSection({ c }: { c: C["faq"] }) {
   );
 }
 
+const founderStatIcons = [AwardIcon, AwardIcon, BookIcon, GlobeIcon];
+
 function Founder({ c }: { c: C["founder"] }) {
   return (
-    <section
-      id="founder"
-      className="scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#d2e9eb_0%,#fff_100%)] pt-14 lg:pt-[110px]"
-    >
-      <div
-        className={`${wrap} grid items-center gap-8 lg:grid-cols-[601px_minmax(0,600px)] lg:justify-between lg:gap-x-0`}
+    <>
+      <section
+        id="founder"
+        className="scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#d2e9eb_0%,#fff_100%)] pt-14 lg:pt-[110px]"
       >
-        <div className="order-2 lg:order-1 lg:self-end">
-          <div
-            data-reveal
-            className="relative mx-auto aspect-[601/666] w-full max-w-[420px] lg:max-w-[601px]"
-          >
-            <Image
-              src={c.photo}
-              alt={c.photoAlt}
-              width={1803}
-              height={1998}
-              sizes="(min-width: 1024px) 601px, 420px"
-              unoptimized
-              className="relative h-full w-full object-contain object-bottom"
-            />
+        <div
+          className={`${wrap} grid items-center gap-8 lg:grid-cols-[601px_minmax(0,600px)] lg:justify-between lg:gap-x-0`}
+        >
+          <div className="order-2 lg:order-1 lg:self-end">
+            <div
+              data-reveal
+              className="relative mx-auto aspect-[601/666] w-full max-w-[420px] lg:max-w-[601px]"
+            >
+              <Image
+                src={c.photo}
+                alt={c.photoAlt}
+                width={1803}
+                height={1998}
+                sizes="(min-width: 1024px) 601px, 420px"
+                unoptimized
+                className="relative h-full w-full object-contain object-bottom"
+              />
+            </div>
           </div>
+
+          <div className="order-1 pb-2 lg:order-2 lg:pb-[72px]">
+            <p data-reveal className={eyebrow}>
+              <span className="h-px w-8 shrink-0 bg-px-deep" />
+              {c.title}
+            </p>
+            <h2
+              data-reveal
+              style={delay(80)}
+              className="mt-4 font-display text-[40px] leading-[1.1] font-medium text-[#1b1f22] uppercase sm:text-5xl sm:leading-[56px]"
+            >
+              {c.name}
+            </h2>
+            <p
+              data-reveal
+              style={delay(140)}
+              className="mt-3 max-w-[560px] font-inter text-sm leading-6 font-medium text-px-deep sm:text-base"
+            >
+              {c.roles}
+            </p>
+            <div
+              data-reveal
+              style={delay(200)}
+              className="mt-5 max-w-[600px] space-y-3 font-tight text-base leading-6 text-px-body"
+            >
+              <p>{c.p1}</p>
+              <p>{c.p2}</p>
+            </div>
+
+            <ul className="mt-5 grid max-w-[600px] gap-2.5 sm:grid-cols-2">
+              {c.stats.map((st, i) => {
+                const Icon = founderStatIcons[i % founderStatIcons.length];
+                return (
+                  <li
+                    key={i}
+                    data-reveal
+                    style={delay(260 + i * 80)}
+                    className="px-fdr-card flex items-center gap-3 rounded-2xl bg-white/80 p-3 shadow-[0_18px_50px_-30px_rgba(48,87,92,0.35)] backdrop-blur"
+                  >
+                    {st.value.trim() ? (
+                      <span className="font-display text-3xl leading-none font-medium text-px-teal">
+                        {st.value}
+                      </span>
+                    ) : (
+                      <span className="px-fdr-icon grid size-9 shrink-0 place-items-center rounded-full bg-px-mist/50 text-px-deep">
+                        <Icon className="size-[18px]" />
+                      </span>
+                    )}
+                    <span className="font-tight text-[13px] leading-[18px] text-px-body">{st.label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <Link
+              data-reveal
+              style={delay(600)}
+              href={c.buttonHref}
+              {...(c.buttonHref.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+              className="mt-5 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-px-mint px-6 font-inter text-sm leading-5 font-medium text-px-teal transition hover:brightness-95 active:scale-[0.98]"
+            >
+              {c.button} <ArrowUpRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <FounderDetails c={c} />
+      <FounderMission c={c.mission} />
+    </>
+  );
+}
+
+function FounderCard({
+  Icon,
+  title,
+  items,
+  i,
+}: {
+  Icon: (p: { className?: string }) => React.ReactNode;
+  title: string;
+  items: string[];
+  i: number;
+}) {
+  return (
+    <article
+      data-reveal
+      style={delay((i % 2) * 110)}
+      className="px-fdr-card rounded-3xl bg-white p-5 shadow-[0_24px_70px_-36px_rgba(48,87,92,0.28)] ring-1 ring-px-line/40 sm:p-6"
+    >
+      <div className="flex items-center gap-3">
+        <span className="px-fdr-icon grid size-10 shrink-0 place-items-center rounded-full bg-px-mist/45 text-px-deep">
+          <Icon className="size-6" />
+        </span>
+        <h3 className="font-display text-lg leading-6 font-medium text-[#161c1e] uppercase sm:text-xl sm:leading-7">
+          {title}
+        </h3>
+      </div>
+      <ul className="mt-4 space-y-2">
+        {items.map((it, j) => (
+          <li key={j} className="flex items-start gap-3 font-tight text-sm leading-5 text-px-body">
+            <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-px-mist/50 text-px-deep">
+              <CheckIcon />
+            </span>
+            <span>{it}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function FounderDetails({ c }: { c: C["founder"] }) {
+  const cards = [
+    { Icon: GraduationIcon, ...c.education },
+    { Icon: TrophyIcon, ...c.awards },
+    { Icon: BriefcaseIcon, ...c.experience },
+    { Icon: CertificateIcon, ...c.qualifications },
+  ];
+  const books = c.books.items;
+  const guides = books.length > 1 ? books[books.length - 1] : "";
+  const titles = guides ? books.slice(0, -1) : books;
+  return (
+    <section aria-label={c.name} className="bg-white pb-12 sm:pb-14 lg:pb-[72px]">
+      <div className={wrap}>
+        <div className="grid gap-4 md:grid-cols-2 md:items-stretch">
+          {cards.map((card, i) => (
+            <FounderCard key={i} Icon={card.Icon} title={card.title} items={card.items} i={i} />
+          ))}
         </div>
 
-        <div className="order-1 pb-2 lg:order-2 lg:pb-[150px]">
-          <h2
+        <div className="mt-4 grid gap-4 md:grid-cols-2 md:items-stretch">
+          <article
             data-reveal
-            className="font-display text-[34px] leading-[1.17] font-medium text-[#1b1f22] uppercase sm:text-5xl sm:leading-[56px]"
+            className="px-fdr-card rounded-3xl bg-px-mist/45 p-5 sm:p-6"
           >
-            {c.title}
-          </h2>
-          <div
+            <div className="flex items-center gap-3">
+              <span className="px-fdr-icon grid size-10 shrink-0 place-items-center rounded-full bg-white/70 text-px-deep">
+                <BookIcon className="size-6" />
+              </span>
+              <h3 className="font-display text-lg leading-6 font-medium text-[#161c1e] uppercase sm:text-xl sm:leading-7">
+                {c.books.title}
+              </h3>
+            </div>
+            <ol className="mt-4 divide-y divide-px-deep/10">
+              {titles.map((b, i) => (
+                <li key={i} className="flex items-baseline gap-3 py-2 first:pt-0">
+                  <span aria-hidden className="w-6 shrink-0 font-display text-sm font-medium text-px-deep/50">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-display text-base leading-6 font-medium text-[#161c1e]">{b}</span>
+                </li>
+              ))}
+            </ol>
+            {guides && (
+              <p className="mt-3 flex items-start gap-2 border-t border-px-deep/10 pt-3 font-tight text-sm leading-5 text-px-body">
+                <CheckIcon className="mt-0.5 size-4 shrink-0 text-px-deep" />
+                {guides}
+              </p>
+            )}
+          </article>
+
+          <article
             data-reveal
-            style={delay(100)}
-            className="mt-5 max-w-[600px] space-y-3 font-tight text-base leading-6 text-px-body"
+            style={delay(110)}
+            className="px-fdr-card rounded-3xl bg-white p-5 shadow-[0_24px_70px_-36px_rgba(48,87,92,0.28)] ring-1 ring-px-line/40 sm:p-6"
           >
-            <p>{c.p1}</p>
-            <p>{c.p2}</p>
-          </div>
-          <Link
-            data-reveal
-            style={delay(200)}
-            href={c.buttonHref}
-            {...(c.buttonHref.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-            className="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-px-mint px-6 font-inter text-sm leading-5 font-medium text-px-teal transition hover:brightness-95 active:scale-[0.98]"
-          >
-            {c.button} <ArrowUpRight className="size-4" />
-          </Link>
+            <div className="flex items-center gap-3">
+              <span className="px-fdr-icon grid size-10 shrink-0 place-items-center rounded-full bg-px-mist/45 text-px-deep">
+                <SparkIcon className="size-6" />
+              </span>
+              <h3 className="font-display text-lg leading-6 font-medium text-[#161c1e] uppercase sm:text-xl sm:leading-7">
+                {c.skills.title}
+              </h3>
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {c.skills.items.map((sk, i) => (
+                <li
+                  key={i}
+                  className="rounded-full border border-px-line/80 bg-px-bg/60 px-3 py-1.5 font-inter text-[13px] leading-5 font-medium text-[#161c1e]"
+                >
+                  {sk}
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function FounderMission({ c }: { c: C["founder"]["mission"] }) {
+  return (
+    <section
+      aria-label={c.eyebrow}
+      className="relative overflow-hidden bg-[linear-gradient(110deg,#0e2a2d_0%,#2a6b73_100%)] py-12 text-white sm:py-16 lg:py-[80px]"
+    >
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-1/2 mx-auto aspect-square w-[min(90vw,620px)] -translate-y-1/2 rounded-full border border-white/10"
+      />
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-1/2 mx-auto aspect-square w-[min(66vw,440px)] -translate-y-1/2 rounded-full border border-dashed border-white/10"
+      />
+      <div className={`${wrap} relative text-center`}>
+        <QuoteMark className="px-fdr-quote mx-auto size-10 text-px-mint/70 sm:size-12" />
+        <p
+          data-reveal
+          className="mt-4 flex items-center justify-center gap-3 font-inter text-[11px] leading-[16.5px] font-semibold tracking-[0.2em] text-px-mint uppercase"
+        >
+          <span className="h-px w-8 bg-px-mint/60" />
+          {c.eyebrow}
+          <span className="h-px w-8 bg-px-mint/60" />
+        </p>
+        <blockquote data-reveal style={delay(120)} className="mx-auto mt-4 max-w-[860px]">
+          <p className="font-hand text-[30px] leading-[1.2] font-medium text-white italic sm:text-[34px] lg:text-[42px]">
+            {c.quote}
+          </p>
+        </blockquote>
       </div>
     </section>
   );

@@ -119,3 +119,72 @@ export function ChevronIcon({ className = "size-5" }: P) {
     </svg>
   );
 }
+
+/* Founder profile icons (24px grid, 1.5 stroke - same family as the icons above) */
+export function GraduationIcon({ className = "size-6" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" strokeWidth={1.5} className={className} {...base}>
+      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+      <path d="M6 11.5V16c0 1.3 2.7 3 6 3s6-1.7 6-3v-4.5M22 9v6" />
+    </svg>
+  );
+}
+
+export function CertificateIcon({ className = "size-6" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" strokeWidth={1.5} className={className} {...base}>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M7 8.5h10M7 12h5M15 16l-1 5 2.5-1.4L19 21l-1-5" />
+    </svg>
+  );
+}
+
+export function BriefcaseIcon({ className = "size-6" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" strokeWidth={1.5} className={className} {...base}>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" />
+    </svg>
+  );
+}
+
+export function TrophyIcon({ className = "size-6" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" strokeWidth={1.5} className={className} {...base}>
+      <path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v1a3 3 0 0 0 4 2.8M16 6h4v1a3 3 0 0 1-4 2.8M12 14v4M8 20h8" />
+    </svg>
+  );
+}
+
+export function BookIcon({ className = "size-6" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" strokeWidth={1.5} className={className} {...base}>
+      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v14H5.5A1.5 1.5 0 0 0 4 19.5v-14ZM4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3" />
+    </svg>
+  );
+}
+
+export function GlobeIcon({ className = "size-6" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" strokeWidth={1.5} className={className} {...base}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.5 3.5 5.7 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.7-3.5-9S9.5 5.5 12 3Z" />
+    </svg>
+  );
+}
+
+export function SparkIcon({ className = "size-5" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" strokeWidth={1.5} className={className} {...base}>
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />
+    </svg>
+  );
+}
+
+export function QuoteMark({ className = "size-16" }: P) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} fill="currentColor" aria-hidden>
+      <path d="M12 38c0-11 6-19 17-23l2 4c-6 3-9 7-9.5 11H27c3 0 5 2 5 5v8c0 3-2 5-5 5H17c-3 0-5-2-5-5v-5Zm25 0c0-11 6-19 17-23l2 4c-6 3-9 7-9.5 11H52c3 0 5 2 5 5v8c0 3-2 5-5 5H42c-3 0-5-2-5-5v-5Z" />
+    </svg>
+  );
+}

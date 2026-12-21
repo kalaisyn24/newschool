@@ -424,3 +424,33 @@ h6 {
 
 
 
+
+/* Founder profile: calm hover lift on cards, icon tint, floating quote mark */
+@media (prefers-reduced-motion: no-preference) {
+  .px-fdr-card {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease;
+  }
+  .px-fdr-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 60px -30px rgba(48, 87, 92, 0.45);
+  }
+  .px-fdr-icon {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .px-fdr-card:hover .px-fdr-icon {
+    background-color: var(--color-px-mint);
+    color: var(--color-px-teal);
+  }
+  .px-fdr-quote {
+    animation: px-fdr-float 6s ease-in-out infinite;
+  }
+  @keyframes px-fdr-float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
